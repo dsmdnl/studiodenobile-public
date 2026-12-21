@@ -479,9 +479,7 @@ em { font-style: italic; }
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%;
   transition: opacity .7s var(--ease), transform 1.2s var(--ease);
 }
-.member-photo-alt { opacity: 0; }
 .member:hover .member-photo img { transform: scale(1.04); }
-.member:hover .member-photo-alt { opacity: 1; }
 .member-body { padding-top: 1.1rem; }
 .member-role { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
 .member-name { font-family: var(--serif); font-weight: 400; font-size: 1.65rem; line-height: 1.1; margin-top: .4rem; }

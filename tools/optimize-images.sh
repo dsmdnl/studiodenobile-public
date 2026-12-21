@@ -17,14 +17,10 @@ convert() {
 # Team
 convert "$SRC_TEAM/092A7105.jpg" team-gruppo      2400
 convert "$SRC_TEAM/092A7060.jpg" thomas           1200
-convert "$SRC_TEAM/092A7089.jpg" thomas-alt       1200
 convert "$SRC_TEAM/092A6996.jpg" federica         1000
-convert "$SRC_TEAM/092A6986.jpg" federica-alt     1000
 convert "$SRC_TEAM/092A6955.jpg" ilaria           1000
 convert "$SRC_TEAM/092A7056.jpg" rotelli          1000
-convert "$SRC_TEAM/092A7044.jpg" rotelli-alt      1000
 convert "$SRC_TEAM/092A7028.jpg" samantha         1000
-convert "$SRC_TEAM/092A7037.jpg" samantha-alt     1000
 
 # Studio
 for f in sala-operatoria-1 sala-attesa accoglienza prima-visita scanner; do
