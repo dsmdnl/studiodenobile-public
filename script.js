@@ -191,6 +191,8 @@ const REVIEWS = {
      ========================================================================== */
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
+  // Su mobile la barra dell'indirizzo che compare/scompare non deve ricalcolare le animazioni
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   if (typeof window.Lenis !== 'undefined') {
     lenis = new window.Lenis({ lerp: 0.1 });
@@ -207,7 +209,6 @@ const REVIEWS = {
       if (!target || !lenis) return;
       e.preventDefault();
       lenis.scrollTo(target, { duration: 1.4 });
-      history.replaceState(null, '', id);
     })
   );
 
@@ -221,6 +222,7 @@ const REVIEWS = {
     const visual = qs('[data-hero-visual]', hero);
     const img = qs('[data-hero-img]', hero);
     const copy = qs('[data-hero-copy]', hero);
+    const logo = qs('[data-hero-logo]', hero);
     const RATIO = 29.9 / 42.2; // proporzioni del simbolo del logo
 
     // Posizione e misura del "dente" che fa da finestra sulla foto
@@ -257,6 +259,7 @@ const REVIEWS = {
         collapsed: [[L, b], [L + W, b], [L + W, b], [L + W / 2, b], [L, b]],
         start: [[L, T], [L + W, T], [L + W, b], [L + W / 2, T + H / 2], [L, b]],
         end: [[0, 0], [w, 0], [w, h], [w / 2, h], [0, h]],
+        L, T, W, H,
         px,
         py,
         // Limitato in modo che la foto copra sempre tutta la forma visibile
@@ -272,6 +275,8 @@ const REVIEWS = {
       visual.style.clipPath = `polygon(${pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(', ')})`;
       const k = 1 - state.open;
       img.style.transformOrigin = `${cached.px}px ${cached.py}px`;
+      // Il logo resta esattamente sulla forma iniziale del simbolo
+      if (logo) Object.assign(logo.style, { left: `${cached.L - 1}px`, top: `${cached.T - 1}px`, width: `${cached.W + 2}px`, height: `${cached.H + 2}px` });
       img.style.transform = `translate(${cached.dx * k}px, ${cached.dy * k}px) scale(${1 + (0.18 + 0.27 * state.zoom) * k})`;
     };
     ScrollTrigger.addEventListener('refreshInit', () => (cached = shapes()));
@@ -282,13 +287,15 @@ const REVIEWS = {
     // Scroll: il simbolo si apre fino a riempire lo schermo
     gsap
       .timeline({
-        scrollTrigger: { trigger: hero, start: 'top top', end: '+=130%', pin: true, scrub: 1 },
+        scrollTrigger: { trigger: hero, start: 'top top', end: '+=150%', pin: true, scrub: 1 },
       })
-      .fromTo(state, { open: 0 }, { open: 1, ease: 'power2.inOut', duration: 1, onUpdate: draw }, 0)
+      // Prima il logo sfuma nella foto, poi il simbolo si apre
+      .to(logo, { opacity: 0, ease: 'none', duration: 0.3 }, 0)
+      .fromTo(state, { open: 0 }, { open: 1, ease: 'power2.inOut', duration: 1, onUpdate: draw }, 0.2)
       .to(copy, { y: -140, opacity: 0, ease: 'power1.in', duration: 0.45 }, 0)
       .to('[data-hero-scroll]', { opacity: 0, duration: 0.15 }, 0)
-      .to('.hero-visual-shade', { opacity: 1, duration: 0.35 }, 0.55)
-      .fromTo('[data-hero-caption]', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35 }, 0.65);
+      .to('.hero-visual-shade', { opacity: 1, duration: 0.35 }, 0.75)
+      .fromTo('[data-hero-caption]', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35 }, 0.85);
 
     // Ingresso: il simbolo "sale" dal basso
     intro
@@ -486,11 +493,20 @@ const REVIEWS = {
   }
 
   /* ---------------- Arrivo con #ancora da un'altra pagina ---------------- */
+  const hashTarget = location.hash && qs(location.hash);
+  if (hashTarget) {
+    // Tolto l'#ancora dall'indirizzo, così un ricaricamento riparte dall'alto
+    history.replaceState(null, '', location.pathname + location.search);
+  }
   window.addEventListener('load', () => {
+    // Il salto avviene dopo il ricalcolo di ScrollTrigger, che altrimenti ripristina la posizione precedente
+    ScrollTrigger.addEventListener('refresh', function jump() {
+      ScrollTrigger.removeEventListener('refresh', jump);
+      requestAnimationFrame(() => {
+        if (hashTarget && lenis) lenis.scrollTo(hashTarget, { immediate: true, force: true });
+        else window.scrollTo(0, 0);
+      });
+    });
     ScrollTrigger.refresh();
-    if (location.hash && lenis) {
-      const target = qs(location.hash);
-      if (target) lenis.scrollTo(target, { immediate: true, force: true });
-    }
   });
 })();

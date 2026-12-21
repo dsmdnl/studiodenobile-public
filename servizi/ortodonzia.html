@@ -21,6 +21,8 @@
   <script>
     // Stato iniziale delle animazioni; se lo script principale non parte entro 3s mostriamo tutto.
     document.documentElement.classList.add('js');
+    // Al ricaricamento si riparte dall'alto: con le sezioni fissate il ripristino del browser salta a metà pagina.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     setTimeout(function () {
       if (!document.documentElement.classList.contains('motion-ok')) document.documentElement.classList.add('no-motion');
     }, 3000);
