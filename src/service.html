@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <title>{{title}} a Ortona · Studio Dentistico Dott. Thomas de Nobile</title>
+  <meta name="description" content="{{short}} Studio Dentistico Dott. Thomas de Nobile, Ortona (CH)." />
+  <meta property="og:title" content="{{title}} · Studio Dentistico Dott. Thomas de Nobile" />
+  <meta property="og:description" content="{{short}}" />
+{{> head}}
+</head>
+<body class="page-service">
+
+{{> header}}
+
+  <main id="main">
+
+    <section class="svc-hero theme-dark">
+      <div class="container svc-hero-layout">
+        <div class="svc-hero-copy">
+          <nav class="breadcrumb" aria-label="Percorso" data-hero-in>
+            <a href="../index.html">Home</a><span>/</span><a href="../index.html#servizi">Servizi</a><span>/</span><span aria-current="page">{{title}}</span>
+          </nav>
+          <p class="svc-num" data-hero-in>{{num}} <span>/ {{total}}</span></p>
+          <h1 class="svc-title">
+            <span class="line"><span data-hero-line>{{title}}</span></span>
+          </h1>
+          <p class="hero-sub" data-hero-in>{{intro}}</p>
+          <div class="hero-actions" data-hero-in>
+            <a href="../index.html#contatti" class="btn btn-light btn-lg" data-book>Prenota una visita <span class="btn-arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <figure class="svc-hero-figure" data-hero-in>
+          <img src="../img/web/{{image}}.webp" alt="" data-parallax />
+        </figure>
+      </div>
+    </section>
+
+    <section class="svc-body theme-light">
+      <div class="container svc-layout">
+        <aside class="svc-aside">
+          <nav class="svc-toc" aria-label="In questa pagina">
+            <p class="eyebrow">In questa pagina</p>
+            <ol>
+              <li><a href="#cosa-e">Di cosa si tratta</a></li>
+              <li><a href="#quando">Quando può servire</a></li>
+              <li><a href="#come">Come lavoriamo</a></li>
+              <li><a href="#domande">Domande frequenti</a></li>
+            </ol>
+          </nav>
+          <div class="svc-aside-card">
+            <p>Vuoi capire se questo trattamento fa per te?</p>
+            <a href="../index.html#contatti" class="btn btn-solid" data-book>Prenota una visita</a>
+            <a href="tel:+393534767387" class="link-arrow">+39 353 476 7387</a>
+          </div>
+        </aside>
+
+        <div class="svc-content">
+          <section id="cosa-e" class="svc-block" data-reveal>
+            <h2 class="svc-h">Di cosa si tratta</h2>
+{{what}}
+          </section>
+
+          <section id="quando" class="svc-block" data-reveal>
+            <h2 class="svc-h">Quando può servire</h2>
+            <ul class="check-list">
+{{when}}
+            </ul>
+          </section>
+
+          <section id="come" class="svc-block" data-reveal>
+            <h2 class="svc-h">Come lavoriamo</h2>
+            <ol class="svc-steps">
+{{how}}
+            </ol>
+          </section>
+
+          <section id="domande" class="svc-block" data-reveal>
+            <h2 class="svc-h">Domande frequenti</h2>
+            <div class="faq">
+{{faq}}
+            </div>
+            <p class="svc-note">Le informazioni in questa pagina hanno carattere generale. Ogni situazione viene valutata individualmente durante la visita.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="svc-more theme-paper">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <h2 class="section-title" data-reveal>Altri <em>servizi</em></h2>
+          <a href="../index.html#servizi" class="link-arrow" data-reveal>Tutti i servizi →</a>
+        </div>
+        <ul class="svc-more-grid">
+{{others}}
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+{{> footer}}
+</body>
+</html>

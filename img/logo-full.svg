@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo completo – Studio Dentistico Dott. Thomas de Nobile -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="182 226 198 50">
+  <text transform="matrix(1 0 0 1 222.9868 261.8131)" fill="#0F526D" fill-opacity="0.79" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="3">STUDIO DENTISTICO</text>
+  <text transform="matrix(1 0 0 1 221.9868 246.9637)" fill="#0F526D" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="13.6306">Dott. Thomas de Nobile</text>
+  <polygon fill="#0F526D" points="200.9,250.8 186,271.9 186,229.7 215.9,229.7 215.9,250.8"/>
+  <polygon fill="#0F526D" fill-opacity="0.5" points="200.9,250.8 215.9,271.9 215.9,229.7 186,229.7 186,250.8"/>
+  <line fill="none" stroke="#016CA1" stroke-width="0.25" x1="221" y1="250.9" x2="375.2" y2="250.9"/>
+</svg>

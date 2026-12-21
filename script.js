@@ -1,425 +1,496 @@
-/**
- * Studio De Nobile – Thomas
- * script.js – Navigazione, animazioni scroll, carousel recensioni
- */
+/* ==========================================================================
+   Studio Dentistico Dott. Thomas de Nobile
+   ========================================================================== */
 
-'use strict';
+/* --------------------------------------------------------------------------
+   Recensioni Google
+   ANTEPRIMA: testi, voto e numero di recensioni sono di esempio.
+   Prima della pubblicazione sostituirli con le recensioni reali (o collegare
+   un widget come Trustindex / Elfsight) e impostare demo: false.
+   -------------------------------------------------------------------------- */
+const REVIEWS = {
+  demo: true,
+  rating: 5.0,
+  total: 48,
+  // Link alla scheda Google dello studio e alla pagina "scrivi una recensione"
+  // (sostituire con https://search.google.com/local/writereview?placeid=<PLACE_ID>).
+  url: 'https://www.google.com/maps/search/?api=1&query=Studio+Dentistico+Thomas+de+Nobile+Ortona',
+  writeUrl: 'https://www.google.com/maps/search/?api=1&query=Studio+Dentistico+Thomas+de+Nobile+Ortona',
+  items: [
+    { name: 'Marco R.', date: '2 settimane fa', rating: 5, text: 'Professionalità e gentilezza fin dal primo contatto. Mi hanno spiegato ogni passaggio del trattamento e rispettato tempi e preventivo. Studio modernissimo.' },
+    { name: 'Laura F.', date: '1 mese fa', rating: 5, text: 'Ho portato mio figlio per la prima visita: la sala dedicata ai bambini è bellissima e tutto il team è stato dolcissimo con lui. Ora non vede l’ora di tornare!' },
+    { name: 'Stefania M.', date: '1 mese fa', rating: 5, text: 'Avevo molta paura del dentista. Qui ho trovato pazienza, ascolto e mani leggere. Finalmente faccio i controlli con serenità.' },
+    { name: 'Giovanni P.', date: '2 mesi fa', rating: 5, text: 'Ho fatto un impianto con il Dott. de Nobile. Pianificazione precisa con la TAC in studio, intervento veloce e nessun dolore. Consigliatissimo.' },
+    { name: 'Anna C.', date: '3 mesi fa', rating: 5, text: 'Ambiente pulitissimo e tecnologico, personale cordiale e sempre disponibile. L’impronta con lo scanner è stata una piacevole sorpresa: niente pasta!' },
+    { name: 'Roberto B.', date: '4 mesi fa', rating: 5, text: 'Prima visita molto accurata: radiografia, foto e un piano di trattamento chiaro con tutte le opzioni. Mi sono sentito seguito, non venduto.' },
+  ],
+};
 
-/* ─── UTILITÀ ─────────────────────────────────────────────── */
+(() => {
+  'use strict';
 
-/** Restituisce il valore di un CSS custom property numerica */
-function getCSSVar(name) {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-}
+  const root = document.documentElement;
+  const qs = (s, el = document) => el.querySelector(s);
+  const qsa = (s, el = document) => [...el.querySelectorAll(s)];
 
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+  const motion = hasGsap && !reduceMotion && !root.classList.contains('no-motion');
+  root.classList.add('motion-ok');
+  if (!motion) root.classList.add('no-motion');
 
-/* ─── NAVIGAZIONE: sticky + trasparente su hero ───────────── */
-(function initNav() {
-  const header   = document.getElementById('nav-header');
-  const hamburger = document.getElementById('hamburger');
-  const drawer   = document.getElementById('mobile-drawer');
-  const mobileLinks = document.querySelectorAll('.mobile-link, .mobile-cta');
+  let lenis = null;
 
-  if (!header) return;
+  /* ---------------- Anno nel footer ---------------- */
+  qsa('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 
-  /* Scroll: aggiunge classe .scrolled quando non più in cima */
+  /* ---------------- Header & barra azioni ---------------- */
+  const header = qs('[data-header]');
+  const actionBar = qs('[data-action-bar]');
+  let lastY = window.scrollY;
+
   function onScroll() {
-    if (window.scrollY > 40) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
+    const y = window.scrollY;
+    header.classList.toggle('is-scrolled', y > 40);
+    const menuOpen = header.classList.contains('menu-open');
+    header.classList.toggle('is-hidden', !menuOpen && y > 500 && y > lastY + 2);
+    if (y < lastY - 2) header.classList.remove('is-hidden');
+    if (actionBar) actionBar.classList.toggle('is-visible', y > window.innerHeight * 0.6);
+    lastY = y;
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll(); // stato iniziale
+  onScroll();
 
-  /* Hamburger toggle */
-  function closeDrawer() {
-    hamburger.classList.remove('open');
-    drawer.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
-    drawer.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
+  /* ---------------- Menu mobile ---------------- */
+  const menuToggle = qs('[data-menu-toggle]');
+  const menu = qs('[data-menu]');
+  let menuTimer;
 
-  function openDrawer() {
-    hamburger.classList.add('open');
-    drawer.classList.add('open');
-    hamburger.setAttribute('aria-expanded', 'true');
-    drawer.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden'; // blocca scroll body
-  }
-
-  hamburger.addEventListener('click', () => {
-    const isOpen = hamburger.classList.contains('open');
-    isOpen ? closeDrawer() : openDrawer();
-  });
-
-  /* Chiudi drawer su click link */
-  mobileLinks.forEach(link => {
-    link.addEventListener('click', closeDrawer);
-  });
-
-  /* Chiudi drawer con Escape */
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeDrawer();
-  });
-
-  /* Click fuori dal drawer */
-  document.addEventListener('click', e => {
-    if (
-      drawer.classList.contains('open') &&
-      !drawer.contains(e.target) &&
-      !hamburger.contains(e.target)
-    ) {
-      closeDrawer();
+  function setMenu(open) {
+    clearTimeout(menuTimer);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
+    header.classList.toggle('menu-open', open);
+    if (open) {
+      menu.hidden = false;
+      requestAnimationFrame(() => menu.classList.add('is-open'));
+      lenis?.stop();
+    } else {
+      menu.classList.remove('is-open');
+      menuTimer = setTimeout(() => (menu.hidden = true), 700);
+      lenis?.start();
     }
+  }
+  menuToggle?.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
+  qsa('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1180 && header.classList.contains('menu-open')) setMenu(false);
   });
 
-  /* Active nav link basato sulla sezione visibile */
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks  = document.querySelectorAll('.nav-link');
-
-  const sectionObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.id;
-        navLinks.forEach(link => {
-          link.classList.toggle(
-            'active',
-            link.getAttribute('href') === `#${id}`
-          );
-        });
-      }
+  /* ---------------- Prenotazione ---------------- */
+  const booking = qs('[data-booking]');
+  if (booking && typeof booking.showModal === 'function') {
+    qsa('[data-book]').forEach((btn) =>
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (header.classList.contains('menu-open')) setMenu(false);
+        booking.showModal();
+        lenis?.stop();
+      })
+    );
+    qs('[data-booking-close]', booking).addEventListener('click', () => booking.close());
+    booking.addEventListener('click', (e) => {
+      if (e.target === booking) booking.close();
     });
-  }, { rootMargin: '-40% 0px -55% 0px' });
+    booking.addEventListener('close', () => lenis?.start());
+  }
 
-  sections.forEach(s => sectionObserver.observe(s));
-})();
+  /* ---------------- Hotspot foto di gruppo ---------------- */
+  const hotspots = qsa('[data-hotspot]');
+  hotspots.forEach((h) =>
+    h.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const active = h.classList.contains('is-active');
+      hotspots.forEach((o) => o.classList.remove('is-active'));
+      if (!active) h.classList.add('is-active');
+    })
+  );
+  document.addEventListener('click', () => hotspots.forEach((o) => o.classList.remove('is-active')));
 
+  /* ---------------- Widget recensioni ---------------- */
+  renderReviews();
 
-/* ─── SCROLL REVEAL ───────────────────────────────────────── */
-(function initScrollReveal() {
-  const elements = document.querySelectorAll('.reveal');
-  if (!elements.length) return;
+  function renderReviews() {
+    const widget = qs('[data-reviews]');
+    const trackWrap = qs('[data-reviews-track]');
+    if (!widget || !trackWrap) return;
 
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target); // anima una sola volta
-        }
-      });
-    },
-    {
-      threshold: 0.12,
-      rootMargin: '0px 0px -60px 0px',
-    }
+    const gLogo = `<svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>`;
+    const stars = (n) => `<span class="g-stars" aria-label="${n} stelle su 5">${'★'.repeat(Math.round(n))}</span>`;
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const palette = ['#0f526d', '#5b7f8c', '#7a6a58', '#3f6b5a', '#6d5a7a', '#8a5a4a'];
+    const rating = REVIEWS.rating.toFixed(1).replace('.', ',');
+
+    widget.innerHTML = `
+      <div class="g-summary">
+        ${gLogo}
+        <div class="g-label">Recensioni Google<small>Studio Dentistico Dott. Thomas de Nobile</small></div>
+        <div class="g-score">
+          <strong>${rating}</strong>
+          <div>${stars(REVIEWS.rating)}<span class="g-count">Basato su ${REVIEWS.total} recensioni</span></div>
+        </div>
+      </div>
+      <div class="g-actions">
+        <a class="btn btn-outline" href="${REVIEWS.url}" target="_blank" rel="noopener">Leggi su Google</a>
+        <a class="btn btn-solid" href="${REVIEWS.writeUrl}" target="_blank" rel="noopener">Lascia una recensione</a>
+      </div>
+      ${REVIEWS.demo ? '<p class="g-demo">Anteprima del widget: recensioni di esempio, da sostituire con quelle reali prima della pubblicazione.</p>' : ''}`;
+
+    const card = (r, i) => `
+      <article class="g-card">
+        <div class="g-card-head">
+          <span class="g-avatar" style="background:${palette[i % palette.length]}">${esc(r.name.charAt(0))}</span>
+          <div><div class="g-card-name">${esc(r.name)}</div><div class="g-card-date">${esc(r.date)}</div></div>
+          ${gLogo}
+        </div>
+        ${stars(r.rating)}
+        <p>${esc(r.text)}</p>
+      </article>`;
+    const cards = REVIEWS.items.map(card).join('');
+    // Seconda copia per lo scorrimento continuo
+    trackWrap.innerHTML = `<div class="g-track">${cards}<div style="display:contents" aria-hidden="true">${cards}</div></div>`;
+  }
+
+  /* ---------------- Voce di menu attiva ---------------- */
+  const navLinks = qsa('.main-nav a[href^="#"]');
+  const tocLinks = qsa('.svc-toc a');
+  [...navLinks, ...tocLinks].length && observeSections([...navLinks, ...tocLinks]);
+
+  function observeSections(links) {
+    const map = new Map();
+    links.forEach((a) => {
+      const target = qs(a.getAttribute('href'));
+      if (target) map.set(target, a);
+    });
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((l) => l.classList.remove('is-active'));
+          map.get(entry.target)?.classList.add('is-active');
+        }),
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    map.forEach((_, section) => io.observe(section));
+  }
+
+  if (!motion) return;
+
+  /* ==========================================================================
+     Animazioni (GSAP + ScrollTrigger + Lenis)
+     ========================================================================== */
+  const { gsap, ScrollTrigger } = window;
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (typeof window.Lenis !== 'undefined') {
+    lenis = new window.Lenis({ lerp: 0.1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // Link interni con scorrimento morbido
+  qsa('a[href^="#"]:not([data-book])').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      const target = id.length > 1 && qs(id);
+      if (!target || !lenis) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { duration: 1.4 });
+      history.replaceState(null, '', id);
+    })
   );
 
-  elements.forEach((el, index) => {
-    // Stagger automatico per elementi fratelli vicini
-    const parent = el.parentElement;
-    const siblings = parent ? [...parent.querySelectorAll(':scope > .reveal')] : [];
-    const siblingIndex = siblings.indexOf(el);
-    if (siblingIndex > 0) {
-      el.style.transitionDelay = `${siblingIndex * 0.08}s`;
-    }
-    revealObserver.observe(el);
+  const isMobile = () => window.innerWidth <= 760;
+
+  /* ---------------- Hero (homepage) ---------------- */
+  const hero = qs('[data-hero]');
+  const intro = gsap.timeline({ paused: true });
+
+  if (hero) {
+    const visual = qs('[data-hero-visual]', hero);
+    const img = qs('[data-hero-img]', hero);
+    const copy = qs('[data-hero-copy]', hero);
+    const RATIO = 29.9 / 42.2; // proporzioni del simbolo del logo
+
+    // Posizione e misura del "dente" che fa da finestra sulla foto
+    const box = () => {
+      const w = hero.clientWidth;
+      const h = hero.clientHeight;
+      let H, L, T;
+      if (!isMobile()) {
+        H = Math.min(h * 0.68, (w * 0.36) / RATIO);
+        L = w * 0.93 - H * RATIO;
+        T = (h - H) / 2 + 30;
+      } else {
+        T = copy.offsetTop + copy.offsetHeight + 28;
+        H = Math.max(140, h - T - 28);
+        L = (w - H * RATIO) / 2;
+      }
+      return { w, h, L, T, W: H * RATIO, H };
+    };
+    // Punto della foto da inquadrare nel simbolo (frazioni di larghezza/altezza, da data-focal)
+    const [fx, fy] = (img.dataset.focal || '0.5 0.5').split(' ').map(Number);
+    const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+    // Tre forme con gli stessi 5 punti: chiusa (ingresso), simbolo, schermo intero
+    const shapes = () => {
+      const { w, h, L, T, W, H } = box();
+      const b = T + H;
+      // Posizione del punto focale con object-fit: cover, e spostamento per centrarlo nel simbolo
+      const nw = img.naturalWidth || 3;
+      const nh = img.naturalHeight || 2;
+      const s = Math.max(w / nw, h / nh);
+      const px = (w - nw * s) / 2 + fx * nw * s;
+      const py = (h - nh * s) / 2 + fy * nh * s;
+      return {
+        collapsed: [[L, b], [L + W, b], [L + W, b], [L + W / 2, b], [L, b]],
+        start: [[L, T], [L + W, T], [L + W, b], [L + W / 2, T + H / 2], [L, b]],
+        end: [[0, 0], [w, 0], [w, h], [w / 2, h], [0, h]],
+        px,
+        py,
+        // Limitato in modo che la foto copra sempre tutta la forma visibile
+        dx: clamp(L + W / 2 - px, L + W - w, L),
+        dy: clamp(T + H / 2 - py, b - h, T),
+      };
+    };
+    const lerp = (a, b, t) => a.map(([x, y], i) => [x + (b[i][0] - x) * t, y + (b[i][1] - y) * t]);
+    const state = { intro: 0, open: 0, zoom: 1 };
+    let cached = shapes();
+    const draw = () => {
+      const pts = lerp(lerp(cached.collapsed, cached.start, state.intro), cached.end, state.open);
+      visual.style.clipPath = `polygon(${pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(', ')})`;
+      const k = 1 - state.open;
+      img.style.transformOrigin = `${cached.px}px ${cached.py}px`;
+      img.style.transform = `translate(${cached.dx * k}px, ${cached.dy * k}px) scale(${1 + (0.18 + 0.27 * state.zoom) * k})`;
+    };
+    ScrollTrigger.addEventListener('refreshInit', () => (cached = shapes()));
+    ScrollTrigger.addEventListener('refresh', draw);
+    if (!img.complete) img.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+    draw();
+
+    // Scroll: il simbolo si apre fino a riempire lo schermo
+    gsap
+      .timeline({
+        scrollTrigger: { trigger: hero, start: 'top top', end: '+=130%', pin: true, scrub: 1 },
+      })
+      .fromTo(state, { open: 0 }, { open: 1, ease: 'power2.inOut', duration: 1, onUpdate: draw }, 0)
+      .to(copy, { y: -140, opacity: 0, ease: 'power1.in', duration: 0.45 }, 0)
+      .to('[data-hero-scroll]', { opacity: 0, duration: 0.15 }, 0)
+      .to('.hero-visual-shade', { opacity: 1, duration: 0.35 }, 0.55)
+      .fromTo('[data-hero-caption]', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35 }, 0.65);
+
+    // Ingresso: il simbolo "sale" dal basso
+    intro
+      .fromTo(state, { intro: 0 }, { intro: 1, duration: 1.5, ease: 'expo.inOut', onUpdate: draw }, 0)
+      .fromTo(state, { zoom: 1 }, { zoom: 0, duration: 2, ease: 'expo.out', onUpdate: draw }, 0.2);
+  }
+
+  // Titolo e testi della hero (homepage e pagine servizio)
+  intro
+    .to('[data-hero-line]', { y: 0, duration: 1.3, ease: 'expo.out', stagger: 0.1 }, hero ? 0.5 : 0)
+    .to('[data-hero-in]', { opacity: 1, duration: 1.1, ease: 'power2.out', stagger: 0.08 }, hero ? 0.9 : 0.3);
+
+  /* ---------------- Preloader ---------------- */
+  const pre = qs('[data-preloader]');
+  let seen = false;
+  try {
+    seen = sessionStorage.getItem('dn-intro') === '1';
+    sessionStorage.setItem('dn-intro', '1');
+  } catch (e) { /* storage non disponibile */ }
+
+  if (pre && !seen && !location.hash) {
+    lenis?.stop();
+    gsap
+      .timeline({ onComplete: () => lenis?.start() })
+      .fromTo('.pl-a', { x: -14, opacity: 0 }, { x: 0, opacity: 1, duration: 1.1, ease: 'expo.out' })
+      .fromTo('.pl-b', { x: 14, opacity: 0 }, { x: 0, opacity: 1, duration: 1.1, ease: 'expo.out' }, '<')
+      .to('.preloader-name', { opacity: 1, duration: 0.6 }, '-=0.6')
+      .to(pre, { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, '+=0.3')
+      .add(() => intro.play(), '-=0.55')
+      .set(pre, { display: 'none' });
+  } else {
+    if (pre) gsap.to(pre, { opacity: 0, duration: 0.4, onComplete: () => (pre.style.display = 'none') });
+    intro.play();
+  }
+
+  /* ---------------- Manifesto: le parole si accendono ---------------- */
+  qsa('[data-words]').forEach((el) => {
+    const words = splitWords(el);
+    gsap.fromTo(
+      words,
+      { opacity: 0.16 },
+      { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } }
+    );
   });
-})();
 
-
-/* ─── CAROUSEL RECENSIONI ─────────────────────────────────── */
-(function initCarousel() {
-  const track         = document.getElementById('carousel-track');
-  const btnPrev       = document.getElementById('carousel-prev');
-  const btnNext       = document.getElementById('carousel-next');
-  const dotsContainer = document.getElementById('carousel-dots');
-
-  if (!track) return;
-
-  const cards = [...track.querySelectorAll('.review-card')];
-  if (!cards.length) return;
-
-  let currentIndex  = 0;
-  let totalPages    = 1;
-  let cardWidth     = 0;   /* larghezza effettiva singola card + gap */
-  let autoplayTimer = null;
-  const GAP         = 24;  /* px, corrisponde al gap: 1.5rem in CSS */
-
-  /* ── Misura la card DOPO che il layout è pronto ────────── */
-  function measure() {
-    const rect = cards[0].getBoundingClientRect();
-    return rect.width > 0 ? rect.width + GAP : 0;
+  function splitWords(el) {
+    const out = [];
+    const walk = (node) => {
+      [...node.childNodes].forEach((child) => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) return frag.append(' ');
+            const span = document.createElement('span');
+            span.className = 'w';
+            span.textContent = part;
+            frag.append(span);
+            out.push(span);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === Node.ELEMENT_NODE) {
+          walk(child);
+        }
+      });
+    };
+    walk(el);
+    return out;
   }
 
-  /* ── Quante card sono visibili nel contenitore? ─────────── */
-  function getVisible() {
-    const containerW = track.parentElement.getBoundingClientRect().width;
-    if (!cardWidth || !containerW) return 1;
-    return Math.max(1, Math.round(containerW / cardWidth));
+  /* ---------------- Comparsa elementi ---------------- */
+  ScrollTrigger.batch('[data-reveal]', {
+    start: 'top 88%',
+    once: true,
+    onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08 }),
+  });
+
+  /* ---------------- Parallasse immagini ---------------- */
+  qsa('[data-parallax]').forEach((img) =>
+    gsap.fromTo(
+      img,
+      { yPercent: -13 },
+      { yPercent: 0, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }
+    )
+  );
+
+  /* ---------------- Servizi: immagine che segue il cursore ---------------- */
+  const cursor = qs('[data-services-cursor]');
+  const list = qs('[data-services]');
+  if (cursor && list && window.matchMedia('(hover: hover) and (min-width: 900px)').matches) {
+    const cursorImg = qs('img', cursor);
+    gsap.set(cursor, { xPercent: -50, yPercent: -50, scale: 0.6 });
+    const xTo = gsap.quickTo(cursor, 'x', { duration: 0.6, ease: 'power3' });
+    const yTo = gsap.quickTo(cursor, 'y', { duration: 0.6, ease: 'power3' });
+    const rTo = gsap.quickTo(cursor, 'rotation', { duration: 0.8, ease: 'power3' });
+    let px = 0;
+
+    list.addEventListener('mousemove', (e) => {
+      xTo(e.clientX);
+      yTo(e.clientY);
+      rTo(gsap.utils.clamp(-8, 8, (e.clientX - px) * 0.4));
+      px = e.clientX;
+    });
+    qsa('a[data-service-img]', list).forEach((a) => {
+      a.addEventListener('mouseenter', () => {
+        cursorImg.src = a.dataset.serviceImg;
+        cursor.classList.add('is-visible');
+        gsap.to(cursor, { scale: 1, duration: 0.5, ease: 'expo.out' });
+      });
+    });
+    list.addEventListener('mouseleave', () => {
+      cursor.classList.remove('is-visible');
+      gsap.to(cursor, { scale: 0.6, duration: 0.4 });
+    });
   }
 
-  /* ── Ricrea i dot al cambio di layout ────────────────────── */
-  function buildDots() {
-    if (!dotsContainer) return;
-    dotsContainer.innerHTML = '';
-    for (let i = 0; i < totalPages; i++) {
-      const dot = document.createElement('button');
-      dot.className = 'carousel-dot' + (i === currentIndex ? ' active' : '');
-      dot.setAttribute('aria-label', `Recensione ${i + 1}`);
-      dot.addEventListener('click', () => { goTo(i); resetAutoplay(); });
-      dotsContainer.appendChild(dot);
-    }
-  }
-
-  function updateDots() {
-    if (!dotsContainer) return;
-    dotsContainer.querySelectorAll('.carousel-dot').forEach((d, i) =>
-      d.classList.toggle('active', i === currentIndex)
+  /* ---------------- Prima visita: linea di avanzamento ---------------- */
+  const steps = qs('[data-steps]');
+  if (steps) {
+    gsap.to('[data-steps-progress]', {
+      scaleY: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: steps, start: 'top 60%', end: 'bottom 60%', scrub: true },
+    });
+    qsa('[data-step]', steps).forEach((step) =>
+      ScrollTrigger.create({
+        trigger: step,
+        start: 'top 60%',
+        onEnter: () => step.classList.add('is-active'),
+        onLeaveBack: () => step.classList.remove('is-active'),
+      })
     );
   }
 
-  /* ── Sposta il track ─────────────────────────────────────── */
-  function goTo(index, animate = true) {
-    currentIndex = Math.max(0, Math.min(index, totalPages - 1));
-    if (!animate) track.style.transition = 'none';
-    track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
-    if (!animate) requestAnimationFrame(() => { track.style.transition = ''; });
-    updateDots();
-    if (btnPrev) btnPrev.disabled = currentIndex === 0;
-    if (btnNext) btnNext.disabled = currentIndex >= totalPages - 1;
-  }
+  /* ---------------- Team: la foto di gruppo si apre ---------------- */
+  const teamPhoto = qs('[data-team-photo]');
+  if (teamPhoto) {
+    const inner = qs('.team-photo-inner', teamPhoto);
+    const reveal = { p: 0 };
+    const drawInset = () => {
+      const k = 1 - reveal.p;
+      const r = (isMobile() ? 0 : 20) + 12 * k;
+      inner.style.clipPath = `inset(${12 * k}% ${9 * k}% ${12 * k}% ${9 * k}% round ${r}px)`;
+    };
+    gsap
+      .timeline({
+        scrollTrigger: { trigger: teamPhoto, start: 'top 90%', end: 'center 55%', scrub: 1 },
+      })
+      .fromTo(reveal, { p: 0 }, { p: 1, ease: 'none', onUpdate: drawInset }, 0)
+      .fromTo('[data-team-img]', { scale: 1.25 }, { scale: 1, ease: 'none' }, 0);
+    drawInset();
 
-  /* ── Ricalcola dimensioni (su load e resize) ─────────────── */
-  function recalc() {
-    const w = measure();
-    if (w <= 0) {
-      // Layout non ancora pronto: riprova al prossimo frame
-      requestAnimationFrame(recalc);
-      return;
-    }
-    cardWidth  = w;
-    const vis  = getVisible();
-    totalPages = Math.max(1, cards.length - vis + 1);
-    if (currentIndex >= totalPages) currentIndex = totalPages - 1;
-    buildDots();
-    goTo(currentIndex, false);
-  }
-
-  /* ── Pulsanti freccia ────────────────────────────────────── */
-  if (btnPrev) btnPrev.addEventListener('click', () => { goTo(currentIndex - 1); resetAutoplay(); });
-  if (btnNext) btnNext.addEventListener('click', () => { goTo(currentIndex + 1); resetAutoplay(); });
-
-  /* ── Autoplay (avanza di 1, poi torna all'inizio) ────────── */
-  function startAutoplay() {
-    autoplayTimer = setInterval(() => {
-      goTo(currentIndex + 1 >= totalPages ? 0 : currentIndex + 1);
-    }, 5500);
-  }
-  function resetAutoplay() { clearInterval(autoplayTimer); startAutoplay(); }
-
-  /* Pausa su hover/focus */
-  const carouselEl = document.getElementById('carousel');
-  if (carouselEl) {
-    carouselEl.addEventListener('mouseenter', () => clearInterval(autoplayTimer));
-    carouselEl.addEventListener('mouseleave', startAutoplay);
-    carouselEl.addEventListener('focusin',    () => clearInterval(autoplayTimer));
-    carouselEl.addEventListener('focusout',   startAutoplay);
-  }
-
-  /* ── Swipe touch ─────────────────────────────────────────── */
-  let touchStartX = 0, touchDeltaX = 0, dragging = false;
-
-  track.addEventListener('touchstart', e => {
-    touchStartX = e.touches[0].clientX;
-    touchDeltaX = 0;
-    dragging    = false;
-    clearInterval(autoplayTimer);
-  }, { passive: true });
-
-  track.addEventListener('touchmove', e => {
-    touchDeltaX = e.touches[0].clientX - touchStartX;
-    dragging    = Math.abs(touchDeltaX) > 8;
-  }, { passive: true });
-
-  track.addEventListener('touchend', () => {
-    if (dragging) {
-      if (touchDeltaX < -50) goTo(currentIndex + 1);
-      else if (touchDeltaX > 50) goTo(currentIndex - 1);
-    }
-    resetAutoplay();
-  });
-
-  /* ── Frecce da tastiera (solo se il carousel è in viewport) ─ */
-  document.addEventListener('keydown', e => {
-    if (!carouselEl) return;
-    const r = carouselEl.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > window.innerHeight) return;
-    if (e.key === 'ArrowLeft')  { goTo(currentIndex - 1); resetAutoplay(); }
-    if (e.key === 'ArrowRight') { goTo(currentIndex + 1); resetAutoplay(); }
-  });
-
-  /* ── Resize ──────────────────────────────────────────────── */
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(recalc, 200);
-  });
-
-  /* ── Init: aspetta che il layout sia stabile ─────────────── */
-  // Usa requestAnimationFrame per assicurare dimensioni corrette
-  requestAnimationFrame(() => requestAnimationFrame(recalc));
-  startAutoplay();
-})();
-
-
-/* ─── ANNO NEL FOOTER ─────────────────────────────────────── */
-(function setYear() {
-  const el = document.getElementById('year');
-  if (el) el.textContent = new Date().getFullYear();
-})();
-
-
-/* ─── SMOOTH SCROLL per link interni ─────────────────────── */
-(function initSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href');
-      if (targetId === '#') return;
-      const target = document.querySelector(targetId);
-      if (!target) return;
-
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    gsap.from('[data-hotspot]', {
+      opacity: 0,
+      scale: 0.4,
+      duration: 0.8,
+      ease: 'back.out(2)',
+      stagger: 0.1,
+      scrollTrigger: { trigger: teamPhoto, start: 'center 60%' },
     });
-  });
-})();
-
-
-/* ─── COUNTER ANIMATO ────────────────────────────────────── */
-/* Rimosso: le metriche hero sono ora badge qualitativi senza numeri */
-
-
-/* ─── LIGHTBOX GALLERY ────────────────────────────────────── */
-(function initGalleryLightbox() {
-  const galleryItems = document.querySelectorAll('.gallery-item');
-  if (!galleryItems.length) return;
-
-  // Crea overlay lightbox
-  const overlay = document.createElement('div');
-  overlay.setAttribute('role', 'dialog');
-  overlay.setAttribute('aria-modal', 'true');
-  overlay.setAttribute('aria-label', 'Visualizzatore immagini');
-  overlay.style.cssText = `
-    position: fixed; inset: 0; z-index: 9999;
-    background: rgba(0,0,0,.92);
-    display: flex; align-items: center; justify-content: center;
-    padding: 2rem;
-    opacity: 0; pointer-events: none;
-    transition: opacity 0.3s ease;
-    cursor: zoom-out;
-  `;
-
-  const img = document.createElement('img');
-  img.style.cssText = `
-    max-width: 90vw; max-height: 85vh;
-    border-radius: 12px;
-    object-fit: contain;
-    transform: scale(0.96);
-    transition: transform 0.3s ease;
-    cursor: default;
-  `;
-  img.addEventListener('click', e => e.stopPropagation());
-
-  const caption = document.createElement('p');
-  caption.style.cssText = `
-    position: absolute; bottom: 2rem; left: 50%;
-    transform: translateX(-50%);
-    color: rgba(255,255,255,.75);
-    font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
-    white-space: nowrap;
-  `;
-
-  const closeBtn = document.createElement('button');
-  closeBtn.setAttribute('aria-label', 'Chiudi');
-  closeBtn.innerHTML = '&times;';
-  closeBtn.style.cssText = `
-    position: absolute; top: 1.5rem; right: 1.5rem;
-    width: 44px; height: 44px;
-    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
-    color: #fff; font-size: 1.5rem; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: background 0.2s;
-  `;
-  closeBtn.addEventListener('mouseenter', () => closeBtn.style.background = 'rgba(255,255,255,.25)');
-  closeBtn.addEventListener('mouseleave', () => closeBtn.style.background = 'rgba(255,255,255,.12)');
-
-  overlay.appendChild(img);
-  overlay.appendChild(caption);
-  overlay.appendChild(closeBtn);
-  document.body.appendChild(overlay);
-
-  function openLightbox(src, alt, captionText) {
-    img.src = src;
-    img.alt = alt;
-    caption.textContent = captionText;
-    overlay.style.pointerEvents = 'all';
-    requestAnimationFrame(() => {
-      overlay.style.opacity = '1';
-      img.style.transform = 'scale(1)';
-    });
-    document.body.style.overflow = 'hidden';
   }
 
-  function closeLightbox() {
-    overlay.style.opacity = '0';
-    img.style.transform = 'scale(0.96)';
-    setTimeout(() => {
-      overlay.style.pointerEvents = 'none';
-      img.src = '';
-    }, 300);
-    document.body.style.overflow = '';
+  /* ---------------- Lo studio: galleria orizzontale (desktop) ---------------- */
+  const studio = qs('[data-studio]');
+  if (studio) {
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 761px)', () => {
+      studio.classList.add('is-pinned');
+      const pin = qs('.studio-pin', studio);
+      const track = qs('[data-studio-track]', studio);
+      const items = qsa('.studio-item', track);
+      const counter = qs('[data-studio-current]', studio);
+      const last = items[items.length - 1];
+      const distance = () =>
+        Math.max(0, last.offsetLeft + last.offsetWidth + parseFloat(getComputedStyle(track).paddingRight) - track.clientWidth);
+
+      gsap.to(track, {
+        x: () => -distance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: pin,
+          start: 'top top',
+          end: () => `+=${distance()}`,
+          pin: true,
+          scrub: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const i = Math.min(items.length, Math.round(self.progress * (items.length - 1)) + 1);
+            counter.textContent = String(i).padStart(2, '0');
+          },
+        },
+      });
+      return () => studio.classList.remove('is-pinned');
+    });
   }
 
-  overlay.addEventListener('click', closeLightbox);
-  closeBtn.addEventListener('click', e => { e.stopPropagation(); closeLightbox(); });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && overlay.style.pointerEvents === 'all') closeLightbox();
-  });
-
-  galleryItems.forEach(item => {
-    item.style.cursor = 'zoom-in';
-    item.addEventListener('click', () => {
-      const galleryImg = item.querySelector('.gallery-img');
-      const galleryCaption = item.querySelector('.gallery-caption');
-      if (galleryImg) {
-        openLightbox(
-          galleryImg.src,
-          galleryImg.alt,
-          galleryCaption ? galleryCaption.textContent : ''
-        );
-      }
-    });
-  });
-})();
-
-
-/* ─── NAVBAR active link style ────────────────────────────── */
-(function addNavLinkStyles() {
-  const style = document.createElement('style');
-  style.textContent = `
-    .nav-link.active {
-      color: var(--color-primary) !important;
-      font-weight: 500;
+  /* ---------------- Arrivo con #ancora da un'altra pagina ---------------- */
+  window.addEventListener('load', () => {
+    ScrollTrigger.refresh();
+    if (location.hash && lenis) {
+      const target = qs(location.hash);
+      if (target) lenis.scrollTo(target, { immediate: true, force: true });
     }
-    .nav-header:not(.scrolled) .nav-link.active {
-      color: #fff !important;
-      background: rgba(255,255,255,.15);
-      border-radius: 6px;
-    }
-  `;
-  document.head.appendChild(style);
+  });
 })();

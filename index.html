@@ -1,916 +1,600 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+  <title>Studio Dentistico Dott. Thomas de Nobile · Ortona</title>
+  <meta name="description" content="Studio dentistico a Ortona. Tecnologia e cura per il tuo sorriso: implantologia, protesi, ortodonzia, pedodonzia, radiologia CBCT e scanner intraorale." />
+  <meta property="og:title" content="Studio Dentistico Dott. Thomas de Nobile · Ortona" />
+  <meta property="og:description" content="Innovazione, precisione e attenzione per offrirti un sorriso sano e naturale." />
+  <link rel="preload" as="image" href="img/web/sala-operatoria-1.webp" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio De Nobile – Thomas | Studio Dentistico</title>
-  <meta name="description" content="Studio dentistico di eccellenza. Tecnologia avanzata e cura personalizzata per un sorriso sano e naturale." />
-
-  <!-- Favicon -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A1A22" />
   <link rel="icon" type="image/svg+xml" href="img/logo.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:image" content="img/web/og.jpg" />
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+
+  <script>
+    // Stato iniziale delle animazioni; se lo script principale non parte entro 3s mostriamo tutto.
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!document.documentElement.classList.contains('motion-ok')) document.documentElement.classList.add('no-motion');
+    }, 3000);
+  </script>
 </head>
-<body>
+<body class="page-home">
 
-  <!-- ============================================================
-       NAVIGATION
-  ============================================================ -->
-  <header class="nav-header" id="nav-header">
-    <nav class="nav-container">
+  <!-- Preloader: il simbolo del logo si ricompone -->
+  <div class="preloader" data-preloader aria-hidden="true">
+    <div class="preloader-mark">
+      <svg viewBox="186 229.7 29.9 42.2">
+        <polygon class="pl-a" fill="currentColor" points="200.9,250.8 186,271.9 186,229.7 215.9,229.7 215.9,250.8"/>
+        <polygon class="pl-b" fill="currentColor" fill-opacity="0.5" points="200.9,250.8 215.9,271.9 215.9,229.7 186,229.7 186,250.8"/>
+      </svg>
+    </div>
+    <p class="preloader-name">Dott. Thomas de Nobile</p>
+  </div>
 
-      <!-- Logo -->
-      <a href="#home" class="nav-logo" aria-label="Studio De Nobile – Thomas">
-        <img src="img/logo.svg" alt="Studio De Nobile – Thomas" class="nav-logo-img" />
-        <span class="nav-logo-text">
-          <span class="nav-logo-name">Studio De Nobile</span>
-          <span class="nav-logo-subtitle">Studio Dentistico</span>
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+
+  <header class="site-header" data-header>
+    <div class="header-inner">
+      <a href="#home" class="brand" aria-label="Studio Dentistico Dott. Thomas de Nobile – Home">
+        <svg class="brand-mark" viewBox="186 229.7 29.9 42.2" aria-hidden="true">
+          <polygon fill="currentColor" points="200.9,250.8 186,271.9 186,229.7 215.9,229.7 215.9,250.8"/>
+          <polygon fill="currentColor" fill-opacity="0.5" points="200.9,250.8 215.9,271.9 215.9,229.7 186,229.7 186,250.8"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Dott. Thomas de Nobile</span>
+          <span class="brand-sub">Studio dentistico</span>
         </span>
       </a>
 
-      <!-- Desktop Menu -->
-      <ul class="nav-menu" id="nav-menu">
-        <li><a href="#servizi" class="nav-link">Servizi</a></li>
-        <li><a href="#prima-visita" class="nav-link">Prima Visita</a></li>
-        <li><a href="#team" class="nav-link">Team</a></li>
-        <li><a href="#recensioni" class="nav-link">Recensioni</a></li>
-        <li><a href="#studio" class="nav-link">Lo Studio</a></li>
-        <li><a href="#contatti" class="nav-link">Contatti</a></li>
-      </ul>
+      <nav class="main-nav" aria-label="Navigazione principale">
+        <ul>
+          <li><a href="#servizi">Servizi</a></li>
+          <li><a href="#prima-visita">Prima visita</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#recensioni">Recensioni</a></li>
+          <li><a href="#studio">Lo studio</a></li>
+          <li><a href="#contatti">Contatti</a></li>
+        </ul>
+      </nav>
 
-      <!-- CTA Button -->
-      <a href="https://wa.me/393534767387" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-cta">
-        Prenota una visita
-      </a>
+      <a href="#contatti" class="btn btn-solid header-cta" data-book>Prenota una visita</a>
 
-      <!-- Hamburger -->
-      <button class="hamburger" id="hamburger" aria-label="Apri menu" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Apri il menu" data-menu-toggle>
+        <span></span><span></span>
       </button>
+    </div>
 
-    </nav>
-
-    <!-- Mobile Drawer -->
-    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-      <ul class="mobile-menu">
-        <li><a href="#servizi" class="mobile-link">Servizi</a></li>
-        <li><a href="#prima-visita" class="mobile-link">Prima Visita</a></li>
-        <li><a href="#team" class="mobile-link">Team</a></li>
-        <li><a href="#recensioni" class="mobile-link">Recensioni</a></li>
-        <li><a href="#studio" class="mobile-link">Lo Studio</a></li>
-        <li><a href="#contatti" class="mobile-link">Contatti</a></li>
-      </ul>
-      <a href="https://wa.me/393534767387" target="_blank" rel="noopener noreferrer" class="btn btn-primary mobile-cta">
-        Prenota una visita
-      </a>
+    <div class="mobile-menu" id="mobile-menu" data-menu hidden>
+      <ol class="mobile-menu-list">
+        <li><a href="#servizi"><span>01</span>Servizi</a></li>
+        <li><a href="#prima-visita"><span>02</span>Prima visita</a></li>
+        <li><a href="#team"><span>03</span>Team</a></li>
+        <li><a href="#recensioni"><span>04</span>Recensioni</a></li>
+        <li><a href="#studio"><span>05</span>Lo studio</a></li>
+        <li><a href="#contatti"><span>06</span>Contatti</a></li>
+      </ol>
+      <div class="mobile-menu-foot">
+        <a href="tel:+393534767387">+39 353 476 7387</a>
+        <span>Via Papa Giovanni XXIII, 80 · Ortona (CH)</span>
+      </div>
     </div>
   </header>
 
+  <main id="main">
 
-  <!-- ============================================================
-       HERO SECTION
-  ============================================================ -->
-  <section class="hero" id="home">
-    <div class="hero-bg">
-      <img src="img/studio/hero.jpg" alt="Studio dentistico moderno" class="hero-img" />
-      <div class="hero-overlay"></div>
-    </div>
-
-    <div class="hero-content container">
-      <div class="hero-badge reveal">Studio di Eccellenza</div>
-      <h1 class="hero-title reveal">
-        Tecnologia e cura<br />
-        <em>per il tuo sorriso</em>
-      </h1>
-      <p class="hero-subtitle reveal">
-        Innovazione, precisione e attenzione per offrirti<br class="desktop-br" />
-        un sorriso sano e naturale.
-      </p>
-      <div class="hero-actions reveal">
-        <a href="https://wa.me/393534767387" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-          </svg>
-          Prenota una visita
-        </a>
-        <a href="#servizi" class="btn btn-outline btn-lg">
-          Scopri i servizi
-        </a>
-      </div>
-
-      <!-- Badge bar -->
-      <div class="hero-stats reveal">
-        <div class="hero-stat">
-          <span class="hero-stat-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          </span>
-          <span class="hero-stat-label">Preventivo gratuito</span>
-        </div>
-        <div class="hero-stat-divider"></div>
-        <div class="hero-stat">
-          <span class="hero-stat-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-          </span>
-          <span class="hero-stat-label">Tecnologia avanzata</span>
-        </div>
-        <div class="hero-stat-divider"></div>
-        <div class="hero-stat">
-          <span class="hero-stat-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M8 14s-4 1-4 5h16c0-4-4-5-4-5"/></svg>
-          </span>
-          <span class="hero-stat-label">Team specializzato</span>
-        </div>
-        <div class="hero-stat-divider"></div>
-        <div class="hero-stat">
-          <span class="hero-stat-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </span>
-          <span class="hero-stat-label">Approccio personalizzato</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Scroll indicator -->
-    <div class="scroll-indicator" aria-hidden="true">
-      <div class="scroll-indicator-line"></div>
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       SERVIZI
-  ============================================================ -->
-  <section class="section servizi" id="servizi">
-    <div class="container">
-
-      <div class="section-header reveal">
-        <span class="section-label">I nostri servizi</span>
-        <h2 class="section-title">Cura completa<br /><em>per ogni esigenza</em></h2>
-        <p class="section-desc">
-          Dal trattamento conservativo alle soluzioni implantologiche avanzate,
-          offriamo una gamma completa di cure dentali con tecnologie di ultima generazione.
+    <!-- ============================== HERO ============================== -->
+    <section class="hero theme-dark" id="home" data-hero>
+      <div class="hero-visual" data-hero-visual>
+        <img src="img/web/sala-operatoria-1.webp" alt="Sala operatoria dello studio" class="hero-img" data-hero-img data-focal="0.44 0.5" />
+        <div class="hero-visual-shade"></div>
+        <p class="hero-visual-caption" data-hero-caption>
+          <span>Ortona</span> Via Papa Giovanni XXIII, 80
         </p>
       </div>
 
-      <div class="servizi-grid">
-
-        <!-- Conservativa ed Endodonzia -->
-        <article class="servizio-card reveal">
-          <div class="servizio-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M12 2C8 2 4 5 4 9c0 2.5 1 4.5 2.5 6L12 22l5.5-7C19 13.5 20 11.5 20 9c0-4-4-7-8-7z"/>
-            </svg>
+      <div class="container hero-inner">
+        <div class="hero-copy" data-hero-copy>
+          <p class="eyebrow hero-eyebrow" data-hero-in>Studio dentistico · Ortona</p>
+          <h1 class="hero-title">
+            <span class="line"><span data-hero-line>Tecnologia</span></span>
+            <span class="line"><span data-hero-line>e cura <em>per il</em></span></span>
+            <span class="line"><span data-hero-line><em>tuo sorriso</em></span></span>
+          </h1>
+          <p class="hero-sub" data-hero-in>Innovazione, precisione e attenzione per offrirti un sorriso sano e naturale.</p>
+          <div class="hero-actions" data-hero-in>
+            <a href="#contatti" class="btn btn-light btn-lg" data-book>Prenota una visita <span class="btn-arrow" aria-hidden="true">→</span></a>
+            <a href="#servizi" class="btn btn-ghost btn-lg">I nostri servizi</a>
           </div>
-          <h3 class="servizio-title">Conservativa ed Endodonzia</h3>
-          <p class="servizio-desc">Trattamento delle carie e delle infezioni della polpa dentale con tecniche mini-invasive e strumentazione rotante di ultima generazione.</p>
-          <a href="#contatti" class="servizio-link">Scopri di più →</a>
-        </article>
-
-        <!-- Protesi -->
-        <article class="servizio-card reveal">
-          <div class="servizio-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <rect x="2" y="9" width="20" height="9" rx="4"/>
-              <path d="M6 9V7a2 2 0 012-2h8a2 2 0 012 2v2"/>
-              <circle cx="8" cy="13.5" r="1"/><circle cx="12" cy="13.5" r="1"/><circle cx="16" cy="13.5" r="1"/>
-            </svg>
-          </div>
-          <h3 class="servizio-title">Protesi</h3>
-          <p class="servizio-desc">Corone, ponti e protesi su misura in materiali biocompatibili ed esteticamente eccellenti. Soluzioni fisse e rimovibili personalizzate.</p>
-          <a href="#contatti" class="servizio-link">Scopri di più →</a>
-        </article>
-
-        <!-- Chirurgia -->
-        <article class="servizio-card reveal">
-          <div class="servizio-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M12 2v20M2 12h20"/>
-              <circle cx="12" cy="12" r="4"/>
-            </svg>
-          </div>
-          <h3 class="servizio-title">Chirurgia</h3>
-          <p class="servizio-desc">Estrazioni semplici e complesse, germectomie, chirurgia pre-protesica e interventi di chirurgia ossea con approccio minimamente invasivo.</p>
-          <a href="#contatti" class="servizio-link">Scopri di più →</a>
-        </article>
-
-        <!-- Implantologia -->
-        <article class="servizio-card reveal">
-          <div class="servizio-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M12 3v10m0 0l-3 3m3-3l3 3"/>
-              <path d="M5 20h14a2 2 0 000-4H5a2 2 0 000 4z"/>
-            </svg>
-          </div>
-          <h3 class="servizio-title">Implantologia</h3>
-          <p class="servizio-desc">Impianti osteointegrati con pianificazione digitale e guida chirurgica. Protocolli di carico immediato per ottenere il risultato nel minor tempo possibile.</p>
-          <a href="#contatti" class="servizio-link">Scopri di più →</a>
-        </article>
-
-        <!-- Parodontologia -->
-        <article class="servizio-card reveal">
-          <div class="servizio-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M3 12s3-4 9-4 9 4 9 4-3 4-9 4-9-4-9-4z"/>
-              <circle cx="12" cy="12" r="2"/>
-            </svg>
-          </div>
-          <h3 class="servizio-title">Parodontologia</h3>
-          <p class="servizio-desc">Diagnosi e trattamento delle malattie gengivali e dei tessuti di supporto del dente. Igiene professionale e terapia parodontale non chirurgica e chirurgica.</p>
-          <a href="#contatti" class="servizio-link">Scopri di più →</a>
-        </article>
-
-        <!-- Radiologia -->
-        <article class="servizio-card reveal">
-          <div class="servizio-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2"/>
-              <path d="M3 9h18M9 21V9"/>
-            </svg>
-          </div>
-          <h3 class="servizio-title">Radiologia OPT e CBCT</h3>
-          <p class="servizio-desc">Ortopantomografia digitale e tomografia volumetrica cone beam per una diagnosi tridimensionale precisa con dose radiante minima.</p>
-          <a href="#contatti" class="servizio-link">Scopri di più →</a>
-        </article>
-
-        <!-- Scanner Intraorale -->
-        <article class="servizio-card reveal">
-          <div class="servizio-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M14.5 4h-5L7 7H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2h-3l-2.5-3z"/>
-              <circle cx="12" cy="13" r="3"/>
-            </svg>
-          </div>
-          <h3 class="servizio-title">Scanner Intraorale</h3>
-          <p class="servizio-desc">Acquisizione digitale delle impronte senza materiali tradizionali. Comfort totale per il paziente e massima precisione per il laboratorio odontotecnico.</p>
-          <a href="#contatti" class="servizio-link">Scopri di più →</a>
-        </article>
-
-        <!-- Ortodonzia -->
-        <article class="servizio-card reveal">
-          <div class="servizio-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M4 12h16M4 8l4 4-4 4M20 8l-4 4 4 4"/>
-            </svg>
-          </div>
-          <h3 class="servizio-title">Ortodonzia</h3>
-          <p class="servizio-desc">Apparecchi fissi estetici, allineatori trasparenti e ortodonzia linguale per correggere il sorriso in modo discreto ed efficace, per adulti e bambini.</p>
-          <a href="#contatti" class="servizio-link">Scopri di più →</a>
-        </article>
-
-        <!-- Pedodonzia -->
-        <article class="servizio-card reveal">
-          <div class="servizio-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <circle cx="12" cy="8" r="4"/>
-              <path d="M8 14s-4 1-4 5h16c0-4-4-5-4-5"/>
-            </svg>
-          </div>
-          <h3 class="servizio-title">Pedodonzia</h3>
-          <p class="servizio-desc">Odontoiatria dedicata ai bambini con un approccio gentile e rassicurante. Sigillature, fluoro-profilassi e intercettiva ortodontica in età evolutiva.</p>
-          <a href="#contatti" class="servizio-link">Scopri di più →</a>
-        </article>
-
-      </div><!-- /servizi-grid -->
-
-      <div class="section-cta reveal">
-        <a href="https://wa.me/393534767387" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-          Prenota una consulenza
-        </a>
+        </div>
       </div>
 
-    </div>
-  </section>
+      <div class="hero-scroll" data-hero-scroll aria-hidden="true">
+        <span data-hero-in>Scorri</span>
+        <i data-hero-in></i>
+      </div>
+    </section>
 
+    <!-- ============================ MANIFESTO ============================ -->
+    <section class="manifesto theme-dark">
+      <div class="container">
+        <p class="eyebrow" data-reveal>Il nostro approccio</p>
+        <p class="manifesto-text" data-words>
+          Ogni sorriso ha una storia. Noi la ascoltiamo, la studiamo con le tecnologie più precise e la curiamo <em>con l’attenzione che merita.</em>
+        </p>
 
-  <!-- ============================================================
-       PRIMA VISITA
-  ============================================================ -->
-  <section class="section prima-visita" id="prima-visita">
-    <div class="container">
+        <ul class="pillars">
+          <li class="pillar" data-reveal>
+            <span class="pillar-num">01</span>
+            <h2 class="pillar-title">Diagnostica digitale</h2>
+            <p>OPT, CBCT 3D e scanner intraorale direttamente in studio, per diagnosi precise e cure pianificate.</p>
+          </li>
+          <li class="pillar" data-reveal>
+            <span class="pillar-num">02</span>
+            <h2 class="pillar-title">Un team affiatato</h2>
+            <p>Odontoiatri e assistenti che lavorano insieme, seguendoti dalla prima visita a ogni controllo.</p>
+          </li>
+          <li class="pillar" data-reveal>
+            <span class="pillar-num">03</span>
+            <h2 class="pillar-title">Percorsi chiari</h2>
+            <p>Prima di iniziare ricevi un piano di trattamento e un preventivo dettagliato, senza sorprese.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-      <div class="pv-layout">
+    <!-- ============================= SERVIZI ============================= -->
+    <section class="services theme-light" id="servizi">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Servizi</p>
+          <h2 class="section-title" data-reveal>Cura completa, <em>in un unico studio.</em></h2>
+          <p class="section-lead" data-reveal>Dalla prevenzione all’implantologia: ogni trattamento è pianificato con diagnostica digitale e spiegato con chiarezza.</p>
+        </div>
 
-        <!-- Left: text content -->
-        <div class="pv-content">
-          <div class="section-header section-header--left reveal">
-            <span class="section-label">Il tuo primo passo</span>
-            <h2 class="section-title">La Prima Visita<br /><em>al nostro studio</em></h2>
-            <p class="section-desc">
-              La prima visita è un momento di ascolto e analisi approfondita.
-              Non solo un esame clinico, ma l'inizio di un percorso di cura personalizzato.
-            </p>
-          </div>
-
-          <!-- Step list -->
-          <ol class="pv-steps">
-            <li class="pv-step reveal">
-              <div class="pv-step-number">01</div>
-              <div class="pv-step-body">
-                <h3 class="pv-step-title">Accoglienza e anamnesi</h3>
-                <p class="pv-step-desc">Iniziamo con una conversazione approfondita per capire le tue esigenze, la tua storia medica e i tuoi obiettivi estetici e funzionali.</p>
-              </div>
-            </li>
-            <li class="pv-step reveal">
-              <div class="pv-step-number">02</div>
-              <div class="pv-step-body">
-                <h3 class="pv-step-title">Esame clinico completo</h3>
-                <p class="pv-step-desc">Visita accurata di denti, gengive, articolazione temporo-mandibolare e muscolatura facciale. Valutazione dell'occlusione e del sorriso.</p>
-              </div>
-            </li>
-            <li class="pv-step reveal">
-              <div class="pv-step-number">03</div>
-              <div class="pv-step-body">
-                <h3 class="pv-step-title">Radiografie e fotografie</h3>
-                <p class="pv-step-desc">Esecuzione di radiografie digitali (OPT, endorali) e documentazione fotografica professionale del sorriso per una diagnosi precisa e completa.</p>
-              </div>
-            </li>
-            <li class="pv-step reveal">
-              <div class="pv-step-number">04</div>
-              <div class="pv-step-body">
-                <h3 class="pv-step-title">Impronte digitali o in silicone</h3>
-                <p class="pv-step-desc">Acquisizione delle impronte con scanner intraorale o materiali di alta precisione per modelli di studio e simulazioni del risultato atteso.</p>
-              </div>
-            </li>
-            <li class="pv-step reveal">
-              <div class="pv-step-number">05</div>
-              <div class="pv-step-body">
-                <h3 class="pv-step-title">Piano di trattamento e preventivo</h3>
-                <p class="pv-step-desc">Presentazione di un piano terapeutico personalizzato con spiegazione chiara delle opzioni disponibili, delle tempistiche e del preventivo dettagliato.</p>
-              </div>
-            </li>
-          </ol>
-
-          <!-- Info box -->
-          <div class="pv-info reveal">
-            <div class="pv-info-item">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
-              </svg>
-              <div>
-                <strong>Durata</strong>
-                <span>60–90 minuti</span>
-              </div>
-            </div>
-            <div class="pv-info-item">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-              </svg>
-              <div>
-                <strong>Nessun impegno</strong>
-                <span>Preventivo senza obbligo</span>
-              </div>
-            </div>
-            <div class="pv-info-item">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-              <div>
-                <strong>Approccio personalizzato</strong>
-                <span>Ogni paziente è unico</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="reveal" style="margin-top: 2.5rem;">
-            <a href="https://wa.me/393534767387" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-              Prenota la tua prima visita
+        <ol class="services-list" data-services>
+          <li class="service-row" data-reveal>
+            <a href="servizi/conservativa-endodonzia.html" data-service-img="img/web/sala-operatoria-1.webp">
+              <span class="service-num">01</span>
+              <span class="service-name">Conservativa ed Endodonzia</span>
+              <span class="service-short">Cura delle carie e devitalizzazioni per salvare il dente naturale.</span>
+              <span class="service-arrow" aria-hidden="true">→</span>
             </a>
-          </div>
-        </div><!-- /pv-content -->
-
-        <!-- Right: image -->
-        <div class="pv-visual reveal">
-          <div class="pv-img-wrap">
-            <img src="img/studio/prima-visita.jpg" alt="Prima visita nello studio" class="pv-img" />
-          </div>
-          <div class="pv-badge">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-            </svg>
-            <span>Preventivo gratuito</span>
-          </div>
-        </div>
-
-      </div><!-- /pv-layout -->
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       TEAM
-  ============================================================ -->
-  <section class="section team" id="team">
-    <div class="container">
-
-      <div class="section-header reveal">
-        <span class="section-label">Il nostro team</span>
-        <h2 class="section-title">Professionisti<br /><em>al tuo fianco</em></h2>
-        <p class="section-desc">
-          Un team affiatato di specialisti con formazione continua e passione per la cura del paziente.
-          Ogni membro porta competenze specifiche per garantirti il meglio.
-        </p>
+          </li>
+          <li class="service-row" data-reveal>
+            <a href="servizi/protesi.html" data-service-img="img/web/scanner.webp">
+              <span class="service-num">02</span>
+              <span class="service-name">Protesi</span>
+              <span class="service-short">Corone, ponti e protesi su misura per ridare funzione ed estetica.</span>
+              <span class="service-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="service-row" data-reveal>
+            <a href="servizi/chirurgia.html" data-service-img="img/web/sala-operatoria-1.webp">
+              <span class="service-num">03</span>
+              <span class="service-name">Chirurgia orale</span>
+              <span class="service-short">Estrazioni, denti del giudizio e interventi di chirurgia orale.</span>
+              <span class="service-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="service-row" data-reveal>
+            <a href="servizi/implantologia.html" data-service-img="img/web/sala-radiologica.webp">
+              <span class="service-num">04</span>
+              <span class="service-name">Implantologia</span>
+              <span class="service-short">Sostituire i denti mancanti con radici artificiali in titanio.</span>
+              <span class="service-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="service-row" data-reveal>
+            <a href="servizi/parodontologia.html" data-service-img="img/web/sala-operatoria-1.webp">
+              <span class="service-num">05</span>
+              <span class="service-name">Parodontologia</span>
+              <span class="service-short">Prevenzione e cura di gengive e tessuti di sostegno del dente.</span>
+              <span class="service-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="service-row" data-reveal>
+            <a href="servizi/radiologia.html" data-service-img="img/web/sala-radiologica.webp">
+              <span class="service-num">06</span>
+              <span class="service-name">Radiologia OPT e CBCT</span>
+              <span class="service-short">Radiografie panoramiche e tomografie 3D direttamente in studio.</span>
+              <span class="service-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="service-row" data-reveal>
+            <a href="servizi/scanner-intraorale.html" data-service-img="img/web/scanner.webp">
+              <span class="service-num">07</span>
+              <span class="service-name">Scanner intraorale</span>
+              <span class="service-short">Impronte digitali precise, senza paste e senza fastidi.</span>
+              <span class="service-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="service-row" data-reveal>
+            <a href="servizi/ortodonzia.html" data-service-img="img/web/prima-visita.webp">
+              <span class="service-num">08</span>
+              <span class="service-name">Ortodonzia</span>
+              <span class="service-short">Allineare i denti a ogni età, con apparecchi fissi o mobili.</span>
+              <span class="service-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="service-row" data-reveal>
+            <a href="servizi/pedodonzia.html" data-service-img="img/web/sala-operatoria-2.webp">
+              <span class="service-num">09</span>
+              <span class="service-name">Pedodonzia</span>
+              <span class="service-short">Cure dentali per bambini, in una sala pensata per loro.</span>
+              <span class="service-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ol>
       </div>
 
-      <div class="team-grid">
+      <!-- Immagine che segue il cursore (solo desktop) -->
+      <div class="services-cursor" data-services-cursor aria-hidden="true">
+        <img src="" alt="" data-services-cursor-img />
+      </div>
+    </section>
 
-        <!-- Thomas — principale -->
-        <article class="team-card team-card--featured reveal">
-          <div class="team-img-wrap">
-            <img src="img/staff/thomas.jpg" alt="Dott. Thomas De Nobile" class="team-img" />
-            <div class="team-img-overlay"></div>
-          </div>
-          <div class="team-body">
-            <div class="team-tag">Direttore Sanitario</div>
-            <h3 class="team-name">Dott. Thomas</h3>
-            <p class="team-role">Implantologia · Protesi · Chirurgia</p>
-            <p class="team-bio">
-              Specialista in implantologia e protesi su impianti, si è formato presso i migliori centri di formazione italiani ed europei. Costantemente aggiornato sulle tecnologie digitali in odontoiatria, guida il team con rigore scientifico e attenzione umana verso ogni paziente.
-            </p>
-          </div>
-        </article>
+    <!-- =========================== PRIMA VISITA =========================== -->
+    <section class="first-visit theme-paper" id="prima-visita">
+      <div class="container fv-layout">
+        <div class="fv-aside">
+          <p class="eyebrow" data-reveal>Prima visita</p>
+          <h2 class="section-title" data-reveal>Il primo passo, <em>senza fretta.</em></h2>
+          <p class="section-lead" data-reveal>La prima visita è il momento in cui ci conosciamo: ascoltiamo le tue esigenze, valutiamo la situazione e costruiamo insieme il percorso più adatto.</p>
 
-        <!-- Chiara Rotelli -->
-        <article class="team-card reveal">
-          <div class="team-img-wrap">
-            <img src="img/staff/chiara.jpg" alt="Dott.ssa Chiara Rotelli" class="team-img" />
-          </div>
-          <div class="team-body">
-            <div class="team-tag">Specialista</div>
-            <h3 class="team-name">Dott.ssa Chiara Rotelli</h3>
-            <p class="team-role">Ortodonzia · Pedodonzia</p>
-            <p class="team-bio">
-              Esperta in ortodonzia fissa e mobile, tratta pazienti di ogni età con particolare sensibilità verso i più piccoli. Master in Ortodonzia Invisibile.
-            </p>
-          </div>
-        </article>
+          <figure class="fv-figure" data-reveal>
+            <img src="img/web/prima-visita.webp" alt="Il Dott. de Nobile durante un colloquio con una paziente" loading="lazy" data-parallax />
+          </figure>
 
-        <!-- Ilaria -->
-        <article class="team-card reveal">
-          <div class="team-img-wrap">
-            <img src="img/staff/ilaria.jpg" alt="Dott.ssa Ilaria" class="team-img" />
-          </div>
-          <div class="team-body">
-            <div class="team-tag">Specialista</div>
-            <h3 class="team-name">Dott.ssa Ilaria</h3>
-            <p class="team-role">Conservativa · Endodonzia</p>
-            <p class="team-bio">
-              Specializzata in terapia canalare con microscopia operatoria. Approccio mini-invasivo e grande attenzione al benessere del paziente in poltrona.
-            </p>
-          </div>
-        </article>
+          <!-- DA VERIFICARE: durata reale della prima visita -->
+          <dl class="fv-facts" data-reveal>
+            <div><dt>Durata</dt><dd>Circa 45–60 minuti</dd></div>
+            <div><dt>Alla fine</dt><dd>Piano di trattamento e preventivo</dd></div>
+          </dl>
 
-        <!-- Samantha -->
-        <article class="team-card reveal">
-          <div class="team-img-wrap">
-            <img src="img/staff/samantha.jpg" alt="Samantha" class="team-img" />
-          </div>
-          <div class="team-body">
-            <div class="team-tag">Coordinatrice</div>
-            <h3 class="team-name">Samantha</h3>
-            <p class="team-role">Assistente di Studio · Front Desk</p>
-            <p class="team-bio">
-              Primo punto di contatto dello studio, gestisce gli appuntamenti e segue ogni paziente con cordialità e professionalità dal primo contatto a fine trattamento.
-            </p>
-          </div>
-        </article>
+          <a href="#contatti" class="btn btn-solid btn-lg" data-book data-reveal>Prenota la prima visita <span class="btn-arrow" aria-hidden="true">→</span></a>
+        </div>
 
-        <!-- Federica -->
-        <article class="team-card reveal">
-          <div class="team-img-wrap">
-            <img src="img/staff/federica.jpg" alt="Federica" class="team-img" />
+        <ol class="fv-steps" data-steps>
+          <li class="fv-progress" aria-hidden="true"><span data-steps-progress></span></li>
+          <li class="fv-step" data-step>
+            <span class="fv-step-num">01</span>
+            <h3 class="fv-step-title">Colloquio e ascolto</h3>
+            <p>Parliamo delle tue esigenze, delle tue aspettative e della tua storia clinica. È il momento per fare tutte le domande che vuoi.</p>
+          </li>
+          <li class="fv-step" data-step>
+            <span class="fv-step-num">02</span>
+            <h3 class="fv-step-title">Visita clinica</h3>
+            <p>Controlliamo con attenzione denti, gengive, morso e articolazioni, per avere un quadro completo della situazione.</p>
+          </li>
+          <li class="fv-step" data-step>
+            <span class="fv-step-num">03</span>
+            <h3 class="fv-step-title">Radiografie e fotografie</h3>
+            <p>Se necessarie, eseguiamo direttamente in studio radiografie digitali (OPT o CBCT 3D) e fotografie del sorriso.</p>
+          </li>
+          <li class="fv-step" data-step>
+            <span class="fv-step-num">04</span>
+            <h3 class="fv-step-title">Impronte digitali</h3>
+            <p>Quando servono, le acquisiamo con lo scanner intraorale: niente paste, pochi minuti e un modello 3D da guardare insieme.</p>
+          </li>
+          <li class="fv-step" data-step>
+            <span class="fv-step-num">05</span>
+            <h3 class="fv-step-title">Piano di trattamento e preventivo</h3>
+            <p>Ti spieghiamo con chiarezza le opzioni possibili, i tempi e i costi, con un preventivo dettagliato. Decidi tu, con calma.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =============================== TEAM =============================== -->
+    <section class="team theme-dark" id="team">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal>Team</p>
+            <h2 class="section-title" data-reveal>Le persone dietro <em>ogni sorriso.</em></h2>
           </div>
-          <div class="team-body">
-            <div class="team-tag">Igienista</div>
-            <h3 class="team-name">Federica</h3>
-            <p class="team-role">Igiene Orale · Parodontologia</p>
-            <p class="team-bio">
-              Igienista dentale con formazione parodontale avanzata. Si occupa dei protocolli di igiene professionale, dell'educazione del paziente e del supporto parodontale.
-            </p>
-          </div>
-        </article>
-
-      </div><!-- /team-grid -->
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       RECENSIONI
-  ============================================================ -->
-  <section class="section recensioni" id="recensioni">
-    <div class="container">
-
-      <div class="section-header reveal">
-        <span class="section-label">Cosa dicono di noi</span>
-        <h2 class="section-title">Le voci<br /><em>dei nostri pazienti</em></h2>
-        <div class="recensioni-global reveal">
-          <div class="stars-row" aria-label="Valutazione 5 stelle su 5">
-            <span class="star" aria-hidden="true">★</span>
-            <span class="star" aria-hidden="true">★</span>
-            <span class="star" aria-hidden="true">★</span>
-            <span class="star" aria-hidden="true">★</span>
-            <span class="star" aria-hidden="true">★</span>
-          </div>
-          <span class="recensioni-score">5.0</span>
-          <span class="recensioni-count">· Oltre 150 recensioni</span>
+          <p class="section-lead" data-reveal>Un gruppo affiatato che lavora ogni giorno fianco a fianco. Passa sulla foto per conoscerci.</p>
         </div>
       </div>
 
-      <!-- Carousel wrapper -->
-      <div class="carousel" id="carousel">
-        <div class="carousel-track" id="carousel-track">
-
-          <article class="review-card reveal">
-            <div class="stars-row" aria-label="5 stelle">
-              <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
-              <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
-              <span class="star" aria-hidden="true">★</span>
-            </div>
-            <blockquote class="review-text">
-              "Ho eseguito un impianto con il dottor Thomas e sono rimasto senza parole per la professionalità e la delicatezza. Zero dolore e risultato perfetto. Consiglio questo studio a chiunque."
-            </blockquote>
-            <footer class="review-footer">
-              <div class="review-avatar">M</div>
-              <div>
-                <cite class="review-name">Marco R.</cite>
-                <span class="review-date">Marzo 2025</span>
-              </div>
-            </footer>
-          </article>
-
-          <article class="review-card reveal">
-            <div class="stars-row" aria-label="5 stelle">
-              <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
-              <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
-              <span class="star" aria-hidden="true">★</span>
-            </div>
-            <blockquote class="review-text">
-              "Finalmente uno studio che ti mette a proprio agio! La dottoressa Chiara è stata bravissima con mio figlio per l'ortodonzia. Ambiente curato, staff gentilissimo. Non cambierei mai."
-            </blockquote>
-            <footer class="review-footer">
-              <div class="review-avatar">L</div>
-              <div>
-                <cite class="review-name">Laura F.</cite>
-                <span class="review-date">Gennaio 2025</span>
-              </div>
-            </footer>
-          </article>
-
-          <article class="review-card reveal">
-            <div class="stars-row" aria-label="5 stelle">
-              <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
-              <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
-              <span class="star" aria-hidden="true">★</span>
-            </div>
-            <blockquote class="review-text">
-              "Avevo una paura enorme del dentista. Grazie all'approccio paziente e professionale del team ho superato il blocco e ora vengo regolarmente. Lo studio è di un livello altissimo."
-            </blockquote>
-            <footer class="review-footer">
-              <div class="review-avatar">S</div>
-              <div>
-                <cite class="review-name">Stefania M.</cite>
-                <span class="review-date">Febbraio 2025</span>
-              </div>
-            </footer>
-          </article>
-
-          <article class="review-card reveal">
-            <div class="stars-row" aria-label="5 stelle">
-              <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
-              <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
-              <span class="star" aria-hidden="true">★</span>
-            </div>
-            <blockquote class="review-text">
-              "Ho fatto una protesi fissa completa. Il risultato è straordinario, sia estetico che funzionale. Il dottor Thomas ha seguito ogni fase con competenza e ha rispettato tempi e preventivo."
-            </blockquote>
-            <footer class="review-footer">
-              <div class="review-avatar">G</div>
-              <div>
-                <cite class="review-name">Giovanni P.</cite>
-                <span class="review-date">Dicembre 2024</span>
-              </div>
-            </footer>
-          </article>
-
-          <article class="review-card reveal">
-            <div class="stars-row" aria-label="5 stelle">
-              <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
-              <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
-              <span class="star" aria-hidden="true">★</span>
-            </div>
-            <blockquote class="review-text">
-              "Federica è fantastica! Le sedute di igiene con lei sono complete, mai dolorose e sempre accompagnate da consigli utili per casa. Studio pulitissimo e tecnologico."
-            </blockquote>
-            <footer class="review-footer">
-              <div class="review-avatar">A</div>
-              <div>
-                <cite class="review-name">Anna C.</cite>
-                <span class="review-date">Novembre 2024</span>
-              </div>
-            </footer>
-          </article>
-
-          <article class="review-card reveal">
-            <div class="stars-row" aria-label="5 stelle">
-              <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
-              <span class="star" aria-hidden="true">★</span><span class="star" aria-hidden="true">★</span>
-              <span class="star" aria-hidden="true">★</span>
-            </div>
-            <blockquote class="review-text">
-              "Ho fatto gli allineatori invisibili con la dottoressa Chiara e sono contentissimo. Il processo è stato spiegato in modo chiaro dall'inizio, con simulazione del risultato finale. Perfetto!"
-            </blockquote>
-            <footer class="review-footer">
-              <div class="review-avatar">R</div>
-              <div>
-                <cite class="review-name">Roberto B.</cite>
-                <span class="review-date">Ottobre 2024</span>
-              </div>
-            </footer>
-          </article>
-
-        </div><!-- /carousel-track -->
-      </div><!-- /carousel -->
-
-      <!-- Carousel controls -->
-      <div class="carousel-controls" aria-label="Controlli carousel">
-        <button class="carousel-btn" id="carousel-prev" aria-label="Recensione precedente">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <polyline points="15 18 9 12 15 6"/>
-          </svg>
-        </button>
-        <div class="carousel-dots" id="carousel-dots" aria-label="Pagine del carousel"></div>
-        <button class="carousel-btn" id="carousel-next" aria-label="Recensione successiva">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6"/>
-          </svg>
-        </button>
+      <div class="team-photo" data-team-photo>
+        <div class="team-photo-inner">
+          <img src="img/web/team-gruppo.webp" alt="Il team dello studio: Federica, la Dott.ssa Ilaria, il Dott. Thomas de Nobile, la Dott.ssa Chiara Rotelli e Samantha" loading="lazy" data-team-img />
+          <!-- Posizioni in percentuale sulla foto di gruppo, da sinistra -->
+          <button class="hotspot" type="button" style="--x: 11%; --y: 60%;" data-hotspot><i></i><span><strong>Federica</strong>Assistente alla poltrona</span></button>
+          <button class="hotspot" type="button" style="--x: 28%; --y: 60%;" data-hotspot><i></i><span><strong>Dott.ssa Ilaria</strong>Odontoiatra</span></button>
+          <button class="hotspot" type="button" style="--x: 49.5%; --y: 60%;" data-hotspot><i></i><span><strong>Dott. Thomas de Nobile</strong>Odontoiatra · Titolare</span></button>
+          <button class="hotspot" type="button" style="--x: 69%; --y: 60%;" data-hotspot><i></i><span><strong>Dott.ssa Chiara Rotelli</strong>Odontoiatra</span></button>
+          <button class="hotspot" type="button" style="--x: 87%; --y: 60%;" data-hotspot><i></i><span><strong>Samantha</strong>Assistente di studio</span></button>
+        </div>
       </div>
 
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       LO STUDIO
-  ============================================================ -->
-  <section class="section studio-gallery" id="studio">
-    <div class="container">
-
-      <div class="section-header reveal">
-        <span class="section-label">Dove ci troviamo</span>
-        <h2 class="section-title">Lo Studio<br /><em>il tuo spazio di cura</em></h2>
-        <p class="section-desc">
-          Uno spazio progettato per metterti a tuo agio: ambienti luminosi, tecnologia avanzata
-          e un'atmosfera accogliente che trasforma ogni visita in un'esperienza positiva.
-        </p>
-      </div>
-
-      <!-- Gallery grid -->
-      <div class="gallery-grid">
-        <figure class="gallery-item gallery-item--large reveal">
-          <img src="img/studio/sala-attesa.jpg" alt="Sala d'attesa" class="gallery-img" loading="lazy" />
-          <figcaption class="gallery-caption">Sala d'attesa</figcaption>
-        </figure>
-        <figure class="gallery-item reveal">
-          <img src="img/studio/sala-operatoria-1.jpg" alt="Sala operatoria" class="gallery-img" loading="lazy" />
-          <figcaption class="gallery-caption">Sala operatoria</figcaption>
-        </figure>
-        <figure class="gallery-item reveal">
-          <img src="img/studio/sala-radiologica.jpg" alt="Sala radiologica" class="gallery-img" loading="lazy" />
-          <figcaption class="gallery-caption">Sala radiologica</figcaption>
-        </figure>
-        <figure class="gallery-item reveal">
-          <img src="img/studio/sala-operatoria-2.jpg" alt="Seconda sala operatoria" class="gallery-img" loading="lazy" />
-          <figcaption class="gallery-caption">Sala operatoria II</figcaption>
-        </figure>
-        <figure class="gallery-item reveal">
-          <img src="img/studio/scanner.jpg" alt="Scanner intraorale" class="gallery-img" loading="lazy" />
-          <figcaption class="gallery-caption">Scanner intraorale 3D</figcaption>
-        </figure>
-        <figure class="gallery-item reveal">
-          <img src="img/studio/accoglienza.jpg" alt="Reception studio" class="gallery-img" loading="lazy" />
-          <figcaption class="gallery-caption">Reception</figcaption>
-        </figure>
-      </div>
-
-      <!-- Feature list -->
-      <ul class="studio-features reveal">
-        <li class="studio-feature">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-          </svg>
-          CBCT e OPT digitali in-house
-        </li>
-        <li class="studio-feature">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-          </svg>
-          Scanner intraorale di ultima generazione
-        </li>
-        <li class="studio-feature">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-          </svg>
-          Microscopio operatorio per endodonzia
-        </li>
-        <li class="studio-feature">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-          </svg>
-          Sterilizzazione classe B certificata
-        </li>
-        <li class="studio-feature">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-          </svg>
-          Accessibile a persone con disabilità
-        </li>
-        <li class="studio-feature">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-          </svg>
-          Parcheggio convenzionato nelle vicinanze
-        </li>
-      </ul>
-
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       CONTATTI
-  ============================================================ -->
-  <section class="section contatti" id="contatti">
-    <div class="container">
-
-      <div class="section-header reveal">
-        <span class="section-label">Siamo qui per te</span>
-        <h2 class="section-title">Contattaci<br /><em>quando vuoi</em></h2>
-      </div>
-
-      <div class="contatti-layout">
-
-        <!-- Left: info -->
-        <div class="contatti-info">
-
-          <div class="contatto-card reveal">
-            <div class="contatto-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.72a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
-              </svg>
+      <div class="container">
+        <!-- DA VERIFICARE: ruoli e brevi descrizioni di ciascun membro del team -->
+        <div class="team-grid">
+          <article class="member member--lead" data-reveal>
+            <div class="member-photo">
+              <img src="img/web/thomas.webp" alt="Dott. Thomas de Nobile" loading="lazy" />
+              <img src="img/web/thomas-alt.webp" alt="" loading="lazy" class="member-photo-alt" />
             </div>
-            <div class="contatto-body">
-              <h3>Telefono</h3>
-              <a href="tel:+393534767387" class="contatto-link">+39 353 476 7387</a>
-              <p>Lun–Ven 9:00–19:00</p>
+            <div class="member-body">
+              <p class="member-role">Odontoiatra · Titolare</p>
+              <h3 class="member-name">Dott. Thomas de Nobile</h3>
+              <p class="member-bio">Fondatore dello studio, coordina il team e segue i pazienti in ogni fase del percorso di cura, dalla diagnosi al risultato finale.</p>
             </div>
+          </article>
+
+          <article class="member" data-reveal>
+            <div class="member-photo">
+              <img src="img/web/ilaria.webp" alt="Dott.ssa Ilaria" loading="lazy" />
+            </div>
+            <div class="member-body">
+              <p class="member-role">Odontoiatra</p>
+              <h3 class="member-name">Dott.ssa Ilaria</h3>
+            </div>
+          </article>
+
+          <article class="member" data-reveal>
+            <div class="member-photo">
+              <img src="img/web/rotelli.webp" alt="Dott.ssa Chiara Rotelli" loading="lazy" />
+              <img src="img/web/rotelli-alt.webp" alt="" loading="lazy" class="member-photo-alt" />
+            </div>
+            <div class="member-body">
+              <p class="member-role">Odontoiatra</p>
+              <h3 class="member-name">Dott.ssa Chiara Rotelli</h3>
+            </div>
+          </article>
+
+          <article class="member" data-reveal>
+            <div class="member-photo">
+              <img src="img/web/federica.webp" alt="Federica" loading="lazy" />
+              <img src="img/web/federica-alt.webp" alt="" loading="lazy" class="member-photo-alt" />
+            </div>
+            <div class="member-body">
+              <p class="member-role">Assistente alla poltrona</p>
+              <h3 class="member-name">Federica</h3>
+            </div>
+          </article>
+
+          <article class="member" data-reveal>
+            <div class="member-photo">
+              <img src="img/web/samantha.webp" alt="Samantha" loading="lazy" />
+              <img src="img/web/samantha-alt.webp" alt="" loading="lazy" class="member-photo-alt" />
+            </div>
+            <div class="member-body">
+              <p class="member-role">Assistente di studio</p>
+              <h3 class="member-name">Samantha</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ RECENSIONI ============================ -->
+    <section class="reviews theme-light" id="recensioni">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal>Recensioni</p>
+            <h2 class="section-title" data-reveal>Le parole <em>dei nostri pazienti.</em></h2>
+          </div>
+        </div>
+        <!-- Widget recensioni Google: contenuti in script.js (REVIEWS) -->
+        <div class="g-widget" data-reviews data-reveal></div>
+      </div>
+      <div class="g-marquee" data-reviews-track></div>
+    </section>
+
+    <!-- ============================== STUDIO ============================== -->
+    <section class="studio theme-dark" id="studio" data-studio>
+      <div class="studio-pin">
+        <div class="container studio-head">
+          <div>
+            <p class="eyebrow">Lo studio</p>
+            <h2 class="section-title">Spazi luminosi, <em>pensati per te.</em></h2>
+          </div>
+          <p class="studio-count" aria-hidden="true"><span data-studio-current>01</span> / 06</p>
+        </div>
+
+        <div class="studio-track" data-studio-track>
+          <figure class="studio-item studio-item--wide">
+            <img src="img/web/sala-attesa.webp" alt="Sala d'attesa con angolo per i bambini" loading="lazy" />
+            <figcaption><span>01</span>Sala d’attesa</figcaption>
+          </figure>
+          <figure class="studio-item studio-item--wide">
+            <img src="img/web/sala-operatoria-1.webp" alt="Sala operatoria" loading="lazy" />
+            <figcaption><span>02</span>Sala operatoria</figcaption>
+          </figure>
+          <figure class="studio-item studio-item--tall">
+            <img src="img/web/sala-radiologica.webp" alt="Sala radiologica con apparecchio OPT e CBCT" loading="lazy" />
+            <figcaption><span>03</span>Sala radiologica</figcaption>
+          </figure>
+          <figure class="studio-item studio-item--tall">
+            <img src="img/web/sala-operatoria-2.webp" alt="Seconda sala operatoria, pensata anche per i bambini" loading="lazy" />
+            <figcaption><span>04</span>Sala operatoria II</figcaption>
+          </figure>
+          <figure class="studio-item studio-item--wide">
+            <img src="img/web/scanner.webp" alt="Impronta digitale con scanner intraorale" loading="lazy" />
+            <figcaption><span>05</span>Scanner intraorale 3D</figcaption>
+          </figure>
+          <figure class="studio-item studio-item--wide">
+            <img src="img/web/accoglienza.webp" alt="Ufficio di accoglienza dello studio" loading="lazy" />
+            <figcaption><span>06</span>Reception</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="studio-features">
+          <li data-reveal>CBCT e OPT digitali in studio</li>
+          <li data-reveal>Scanner intraorale di ultima generazione</li>
+          <li data-reveal>Microscopio operatorio per endodonzia</li>
+          <li data-reveal>Sterilizzazione classe B certificata</li>
+          <li data-reveal>Accessibile a persone con disabilità</li>
+          <li data-reveal>Parcheggio convenzionato nelle vicinanze</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================= CONTATTI ============================= -->
+    <section class="contact theme-light" id="contatti">
+      <div class="container contact-layout">
+        <div class="contact-info">
+          <p class="eyebrow" data-reveal>Contatti</p>
+          <h2 class="section-title" data-reveal>Siamo qui <em>per te.</em></h2>
+
+          <a href="tel:+393534767387" class="contact-phone" data-reveal>
+            <span class="contact-label">Chiamaci</span>
+            +39 353 476 7387
+          </a>
+
+          <div class="contact-actions" data-reveal>
+            <a href="https://wa.me/393534767387?text=Buongiorno%2C%20vorrei%20prenotare%20una%20visita." target="_blank" rel="noopener" class="btn btn-wa btn-lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.7-.2-.4a9.9 9.9 0 1 1 8.4 4.7M20.5 3.5A11.8 11.8 0 0 0 12 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg>
+              Scrivici su WhatsApp
+            </a>
+            <a href="mailto:info@studiodenobile.com" class="btn btn-outline btn-lg">info@studiodenobile.com</a>
           </div>
 
-          <div class="contatto-card reveal">
-            <div class="contatto-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-              </svg>
+          <div class="contact-grid" data-reveal>
+            <div>
+              <h3 class="contact-h">Indirizzo</h3>
+              <p>Via Papa Giovanni XXIII, 80<br />66026 Ortona (CH)</p>
+              <a class="link-arrow" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Papa+Giovanni+XXIII+80+66026+Ortona+CH" target="_blank" rel="noopener">Indicazioni stradali →</a>
             </div>
-            <div class="contatto-body">
-              <h3>WhatsApp</h3>
-              <a href="https://wa.me/393534767387" target="_blank" rel="noopener noreferrer" class="contatto-link">Scrivici su WhatsApp</a>
-              <p>Risposta rapida in giornata</p>
-            </div>
-          </div>
-
-          <div class="contatto-card reveal">
-            <div class="contatto-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
-              </svg>
-            </div>
-            <div class="contatto-body">
-              <h3>Indirizzo</h3>
-              <p class="contatto-link">Via Papa Giovanni XXIII, 80, 66026 – Ortona (CH)</p>
-              <p>Studio al piano terra</p>
-            </div>
-          </div>
-
-          <div class="contatto-card reveal">
-            <div class="contatto-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-              </svg>
-            </div>
-            <div class="contatto-body">
-              <h3>Orari</h3>
-              <ul class="orari-list">
-                <li><span>Lunedì – Venerdì</span><span>9:00 – 19:00</span></li>
+            <div>
+              <h3 class="contact-h">Orari</h3>
+              <ul class="hours">
+                <li><span>Lun – Ven</span><span>9:00 – 19:00</span></li>
                 <li><span>Sabato</span><span>9:00 – 13:00</span></li>
                 <li><span>Domenica</span><span>Chiuso</span></li>
               </ul>
             </div>
           </div>
-
-        </div><!-- /contatti-info -->
-
-        <!-- Right: map + CTA -->
-        <div class="contatti-map-wrap reveal">
-          <div class="map-container">
-            <!-- Sostituire src con il link reale di Google Maps embed -->
-            <iframe
-              title="Mappa Studio De Nobile"
-              src="https://maps.google.com/maps?q=Studio+Dentistico+Thomas+de+Nobile,+Via+Papa+Giovanni+XXIII+80,+66026+Ortona+CH&output=embed"
-              width="100%"
-              height="100%"
-              style="border:0;"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </div>
-          <a href="https://wa.me/393534767387" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg contatti-wa-btn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-            </svg>
-            Scrivici su WhatsApp
-          </a>
         </div>
 
-      </div><!-- /contatti-layout -->
-    </div>
-  </section>
+        <div class="contact-map" data-reveal>
+          <iframe
+            title="Mappa dello Studio Dentistico Dott. Thomas de Nobile"
+            src="https://maps.google.com/maps?q=Studio+Dentistico+Thomas+de+Nobile,+Via+Papa+Giovanni+XXIII+80,+66026+Ortona+CH&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
 
+  </main>
 
-  <!-- ============================================================
-       FOOTER
-  ============================================================ -->
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="container">
-
       <div class="footer-top">
-        <!-- Brand -->
-        <div class="footer-brand">
-          <a href="#home" class="nav-logo footer-logo" aria-label="Torna all'inizio">
-            <img src="img/logo.svg" alt="Studio De Nobile – Thomas" class="nav-logo-img footer-logo-img" />
-            <span class="nav-logo-text">
-              <span class="nav-logo-name">Studio De Nobile</span>
-              <span class="nav-logo-subtitle">Studio Dentistico</span>
-            </span>
-          </a>
-          <p class="footer-tagline">
-            Tecnologia e cura<br />per il tuo sorriso.
-          </p>
+        <div class="footer-claim">
+          <p class="footer-kicker">Prenota la tua visita</p>
+          <p class="footer-title">Tecnologia e cura <em>per il tuo sorriso.</em></p>
+          <a href="#contatti" class="btn btn-light btn-lg" data-book>Prenota una visita <span class="btn-arrow" aria-hidden="true">→</span></a>
         </div>
 
-        <!-- Nav links -->
-        <nav class="footer-nav" aria-label="Link footer">
-          <h4 class="footer-nav-title">Navigazione</h4>
-          <ul>
-            <li><a href="#servizi">Servizi</a></li>
-            <li><a href="#prima-visita">Prima Visita</a></li>
-            <li><a href="#team">Team</a></li>
-            <li><a href="#recensioni">Recensioni</a></li>
-            <li><a href="#studio">Lo Studio</a></li>
-            <li><a href="#contatti">Contatti</a></li>
-          </ul>
-        </nav>
-
-        <!-- Contacts -->
-        <div class="footer-contacts">
-          <h4 class="footer-nav-title">Contatti</h4>
-          <ul>
-            <li>
-              <a href="tel:+393534767387">+39 353 476 7387</a>
-            </li>
-            <li>
-              <a href="https://wa.me/393534767387" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            </li>
-            <li>Via Papa Giovanni XXIII, 80, 66026 Ortona (CH)</li>
-            <li><a href="mailto:info@studiodenobile.com">info@studiodenobile.com</a></li>
-            <li>Lun–Ven 9:00–19:00</li>
-          </ul>
+        <div class="footer-cols">
+          <nav aria-label="Link footer">
+            <h2 class="footer-h">Studio</h2>
+            <ul>
+              <li><a href="#servizi">Servizi</a></li>
+              <li><a href="#prima-visita">Prima visita</a></li>
+              <li><a href="#team">Team</a></li>
+              <li><a href="#recensioni">Recensioni</a></li>
+              <li><a href="#studio">Lo studio</a></li>
+            </ul>
+          </nav>
+          <div>
+            <h2 class="footer-h">Contatti</h2>
+            <ul>
+              <li><a href="tel:+393534767387">+39 353 476 7387</a></li>
+              <li><a href="https://wa.me/393534767387" target="_blank" rel="noopener">WhatsApp</a></li>
+              <li><a href="mailto:info@studiodenobile.com">info@studiodenobile.com</a></li>
+              <li>Via Papa Giovanni XXIII, 80<br />66026 Ortona (CH)</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer-h">Orari</h2>
+            <ul>
+              <li>Lun – Ven · 9:00 – 19:00</li>
+              <li>Sabato · 9:00 – 13:00</li>
+              <li>Domenica · Chiuso</li>
+            </ul>
+          </div>
         </div>
-      </div><!-- /footer-top -->
-
-      <div class="footer-bottom">
-        <p>&copy; <span id="year"></span> Studio De Nobile – Thomas. Tutti i diritti riservati.</p>
-        <p>P.IVA 00000000000</p>
       </div>
 
+      <div class="footer-wordmark" aria-hidden="true">de Nobile</div>
+
+      <div class="footer-legal">
+        <!-- DA COMPLETARE: dati obbligatori per la pubblicità sanitaria (direttore sanitario + n. iscrizione Albo) e P.IVA -->
+        <p>Direttore sanitario: Dott. Thomas de Nobile · Iscritto all'Albo degli Odontoiatri di [provincia] n. [numero]</p>
+        <p>&copy; <span data-year>2026</span> Studio Dentistico Dott. Thomas de Nobile · P.IVA [da inserire]</p>
+        <p><a href="#">Privacy policy</a> · <a href="#">Cookie policy</a></p>
+      </div>
     </div>
   </footer>
 
-  <!-- Floating WhatsApp button -->
-  <a href="https://wa.me/393534767387" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Contattaci su WhatsApp">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-    </svg>
-  </a>
+  <!-- Barra azioni mobile -->
+  <div class="action-bar" data-action-bar>
+    <a href="tel:+393534767387" class="action-bar-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      Chiama
+    </a>
+    <a href="https://wa.me/393534767387?text=Buongiorno%2C%20vorrei%20prenotare%20una%20visita." target="_blank" rel="noopener" class="action-bar-btn action-bar-btn--wa">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.7-.2-.4a9.9 9.9 0 1 1 8.4 4.7M20.5 3.5A11.8 11.8 0 0 0 12 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg>
+      WhatsApp
+    </a>
+  </div>
 
-  <script src="script.js"></script>
+  <!-- Prenotazione -->
+  <dialog class="booking" id="booking" aria-labelledby="booking-title" data-booking>
+    <div class="booking-panel">
+      <button class="booking-close" type="button" aria-label="Chiudi" data-booking-close>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <p class="eyebrow">Prenota una visita</p>
+      <h2 class="booking-title" id="booking-title">Come preferisci <em>contattarci?</em></h2>
+      <div class="booking-options">
+        <a class="booking-option" href="https://wa.me/393534767387?text=Buongiorno%2C%20vorrei%20prenotare%20una%20visita." target="_blank" rel="noopener">
+          <span class="booking-option-icon booking-option-icon--wa">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.7-.2-.4a9.9 9.9 0 1 1 8.4 4.7M20.5 3.5A11.8 11.8 0 0 0 12 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg>
+          </span>
+          <span class="booking-option-body">
+            <strong>Scrivici su WhatsApp</strong>
+            <span>Ti ricontattiamo per fissare l'appuntamento</span>
+          </span>
+          <span class="booking-option-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="booking-option" href="tel:+393534767387">
+          <span class="booking-option-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          </span>
+          <span class="booking-option-body">
+            <strong>Chiamaci</strong>
+            <span>+39 353 476 7387</span>
+          </span>
+          <span class="booking-option-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="booking-hours">Lun – Ven 9:00 – 19:00 · Sabato 9:00 – 13:00</p>
+    </div>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

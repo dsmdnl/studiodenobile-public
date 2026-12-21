@@ -1,0 +1,20 @@
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A1A22" />
+  <link rel="icon" type="image/svg+xml" href="{{base}}img/logo.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:image" content="{{base}}img/web/og.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{base}}styles.css" />
+
+  <script>
+    // Stato iniziale delle animazioni; se lo script principale non parte entro 3s mostriamo tutto.
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!document.documentElement.classList.contains('motion-ok')) document.documentElement.classList.add('no-motion');
+    }, 3000);
+  </script>
