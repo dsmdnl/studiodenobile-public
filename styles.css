@@ -196,7 +196,8 @@ em { font-style: italic; }
 .menu-toggle[aria-expanded="true"] span:last-child { top: 21.5px; transform: rotate(-45deg); }
 
 .mobile-menu {
-  position: fixed; inset: 0; z-index: -1;
+  position: fixed; inset: 0; z-index: 45;
+  color: var(--on-dark);
   display: flex; flex-direction: column; justify-content: space-between;
   padding: calc(var(--header-h) + 2rem) var(--gutter) calc(2rem + env(safe-area-inset-bottom));
   background: var(--ink);
@@ -784,6 +785,7 @@ em { font-style: italic; }
 
 @media (max-width: 760px) {
   :root { --header-h: 68px; }
+  .is-scrolled .header-inner { height: var(--header-h); }
   .header-cta { display: none; }
   .brand-name { font-size: .9rem; }
 

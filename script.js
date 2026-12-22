@@ -52,10 +52,13 @@ const REVIEWS = {
   function onScroll() {
     const y = window.scrollY;
     header.classList.toggle('is-scrolled', y > 40);
-    const menuOpen = header.classList.contains('menu-open');
-    header.classList.toggle('is-hidden', !menuOpen && y > 500 && y > lastY + 2);
-    if (y < lastY - 2) header.classList.remove('is-hidden');
     if (actionBar) actionBar.classList.toggle('is-visible', y > window.innerHeight * 0.6);
+    // Piccoli movimenti (tipici dello scroll col dito) non cambiano lo stato
+    const delta = y - lastY;
+    if (Math.abs(delta) < 10) return;
+    // Su mobile l'header resta sempre visibile; su desktop si nasconde scorrendo verso il basso
+    const hide = window.innerWidth > 760 && !header.classList.contains('menu-open') && y > 500 && delta > 0;
+    header.classList.toggle('is-hidden', hide);
     lastY = y;
   }
   window.addEventListener('scroll', onScroll, { passive: true });
